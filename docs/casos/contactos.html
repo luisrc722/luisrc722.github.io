@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sincronizador de contactos · Luis Roldán Camacho</title>
+  <meta name="description" content="Herramienta Python independiente para importar CSV, detectar colisiones por teléfono y exportar Google CSV y vCard, sin depender de una marca.">
+  <meta name="author" content="Luis Roldán Camacho">
+  <meta name="theme-color" content="#09131b">
+  <link rel="canonical" href="https://luisrc722.github.io/casos/contactos.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=galeria-1">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Sincronizador de contactos · Luis Roldán Camacho">
+  <meta property="og:description" content="Herramienta Python independiente para importar CSV, detectar colisiones por teléfono y exportar Google CSV y vCard, sin depender de una marca.">
+  <meta property="og:url" content="https://luisrc722.github.io/casos/contactos.html">
+  <meta property="og:image" content="https://luisrc722.github.io/assets/social-card.png">
+  <meta property="og:image:alt" content="Luis Roldán Camacho: software, herramientas y experimentación">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sincronizador de contactos">
+  <meta name="twitter:description" content="Herramienta Python independiente para importar CSV, detectar colisiones por teléfono y exportar Google CSV y vCard, sin depender de una marca.">
+  <meta name="twitter:image" content="https://luisrc722.github.io/assets/social-card.png">
+  <script src="../script.js?v=api-seo-1" defer></script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Sincronizador de contactos",
+  "description": "Herramienta Python independiente para importar CSV, detectar colisiones por teléfono y exportar Google CSV y vCard, sin depender de una marca.",
+  "url": "https://luisrc722.github.io/casos/contactos.html",
+  "inLanguage": "es-MX",
+  "author": {
+    "@type": "Person",
+    "name": "Luis Roldán Camacho",
+    "url": "https://luisrc722.github.io/"
+  }
+}</script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Luis Roldán Camacho, inicio"><span class="brand-mark" aria-hidden="true">lr.</span><span>luisrc722</span></a>
+      <div class="header-controls"><button class="theme-toggle" type="button" hidden><span aria-hidden="true">◐</span><span class="theme-label">Cambiar modo</span></button><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menú</button></div>
+      <nav id="site-nav" aria-label="Navegación principal"><a href="../index.html#proyectos">Proyectos</a><a href="../index.html#experiencia">Enfoque</a><a href="../index.html#contacto">Contacto</a></nav>
+    </div>
+  </header>
+  <main id="contenido" class="container case-main" tabindex="-1">
+    <a class="text-link case-back" href="../index.html#proyectos">Volver a los proyectos</a>
+    <header class="case-hero"><p class="eyebrow">Herramienta independiente · Python</p><h1>Sincronizador de contactos</h1><p class="case-intro">Convertir listas de contactos en un flujo repetible: importar, normalizar, revisar colisiones y exportar archivos para otras herramientas.</p><dl class="case-facts"><div><dt>Papel</dt><dd>Adaptación y separación del núcleo</dd></div><div><dt>Tecnologías</dt><dd>Python · CSV · vCard</dd></div><div><dt>Estado</dt><dd>Código público · MIT</dd></div></dl></header>
+    <div class="case-body">
+<section aria-labelledby="problema"><h2 id="problema">Ordenar datos sin perder el contexto</h2><p>Los mismos teléfonos aparecen con espacios, guiones y prefijos diferentes. Una coincidencia también puede representar una línea compartida por varias personas; conviene conservar el reporte y distinguir las reglas de cada salida.</p><div class="case-flow" aria-label="Arquitectura del sincronizador"><span>CSV de entrada</span><span>Normalización y colisiones</span><span>Maestra y reporte</span><span>Google CSV o vCard</span></div></section>
+<section aria-labelledby="ejemplo"><h2 id="ejemplo">Una colisión no decide la identidad</h2><p class="case-caption">Ejemplo ilustrativo con nombres ficticios y números reservados para ejemplos.</p><div class="table-scroll" role="region" aria-label="Ejemplo de contactos con teléfono compartido" tabindex="0"><table class="case-table"><caption>Dos formatos, una misma línea</caption><thead><tr><th scope="col">Entrada</th><th scope="col">Teléfono</th><th scope="col">Resultado</th></tr></thead><tbody><tr><th scope="row">Persona de ejemplo A</th><td>+1 202 555 0100</td><td>Fila existente en la maestra</td></tr><tr><th scope="row">Persona de ejemplo B</th><td>+1 (202) 555-0100</td><td>Colisión para revisar; no se borra la fila existente</td></tr></tbody></table></div><p>La maestra usa el teléfono como identificador. El exportador del lote puede conservar ambas personas y señalar el número compartido, sin inferir parentescos.</p></section>
+<section aria-labelledby="separacion"><h2 id="separacion">Qué separé</h2><div class="case-columns"><article><h3>Un núcleo reutilizable</h3><p>Modelo de contacto, normalización, persistencia CSV y motor de colisiones quedan en un paquete Python. La consola y los exportadores consumen ese núcleo.</p></article><article><h3>Configuración neutral</h3><p>El prefijo de nombres es opcional. El país y el lote se configuran por ejecución. La copia independiente excluye bases reales, recursos de marca y la interfaz de escritorio anterior.</p></article></div></section>
+<section aria-labelledby="estado"><h2 id="estado">Estado y límites</h2><p>La copia independiente tiene 61 pruebas de núcleo, archivos, concurrencia y recorridos de consola con datos ficticios. La extracción conserva trazabilidad de los archivos adaptados y de la asistencia de IA.</p><p>Genera archivos para importar; no sincroniza mediante una API de Google. La normalización no valida que una línea exista. La escritura de la maestra es incremental y puede dejar altas guardadas si un paso posterior falla; se trabaja sobre una copia.</p><p>El código independiente se publica bajo MIT. Esta ficha presenta su funcionamiento y alcance sin exponer contactos reales.</p><div class="actions"><a class="button primary" href="https://github.com/luisrc722/contact-sync">Ver código y pruebas</a></div></section></div>
+    <aside class="case-contact" aria-labelledby="conversar"><h2 id="conversar">Hablemos del problema que quieres resolver.</h2><div class="actions"><a class="button primary" href="mailto:luisrc722@gmail.com">Escribirme</a><a class="button secondary" href="tel:+525511350029">Llamarme</a></div></aside>
+  </main>
+  <footer class="container site-footer"><p>© <span id="year">2026</span> Luis Roldán Camacho</p><a href="../index.html">Portafolio</a><a href="https://github.com/luisrc722">GitHub</a></footer>
+</body>
+</html>

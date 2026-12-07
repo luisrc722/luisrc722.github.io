@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "repositories": [
+    {
+      "repo": "luisrc722/sinter-proyect",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-02T23:56:32Z",
+      "languages": {
+        "Java": 836651,
+        "Rust": 591068,
+        "C": 34941,
+        "Shell": 15759
+      },
+      "fetchedAt": "2026-12-07T04:38:14.816426+00:00"
+    },
+    {
+      "repo": "luisrc722/motor_examen",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2025-10-21T02:10:51Z",
+      "languages": {
+        "Python": 71256,
+        "Makefile": 2692,
+        "Shell": 1346
+      },
+      "fetchedAt": "2026-12-07T04:38:14.851080+00:00"
+    },
+    {
+      "repo": "luisrc722/luisrc722.github.io",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2025-10-28T15:10:36Z",
+      "languages": {},
+      "fetchedAt": "2026-12-07T04:38:14.905006+00:00"
+    }
+  ]
+}

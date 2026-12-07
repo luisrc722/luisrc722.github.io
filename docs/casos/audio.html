@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audio preparado para equipos antiguos · Luis Roldán Camacho</title>
+  <meta name="description" content="Legacy Audio Provisioner: herramienta Rust para organizar y convertir archivos de audio, con backup, checkpoints y verificación.">
+  <meta name="author" content="Luis Roldán Camacho">
+  <meta name="theme-color" content="#09131b">
+  <link rel="canonical" href="https://luisrc722.github.io/casos/audio.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=galeria-1">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Audio preparado para equipos antiguos · Luis Roldán Camacho">
+  <meta property="og:description" content="Legacy Audio Provisioner: herramienta Rust para organizar y convertir archivos de audio, con backup, checkpoints y verificación.">
+  <meta property="og:url" content="https://luisrc722.github.io/casos/audio.html">
+  <meta property="og:image" content="https://luisrc722.github.io/assets/social-card.png">
+  <meta property="og:image:alt" content="Luis Roldán Camacho: software, herramientas y experimentación">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Audio preparado para equipos antiguos">
+  <meta name="twitter:description" content="Legacy Audio Provisioner: herramienta Rust para organizar y convertir archivos de audio, con backup, checkpoints y verificación.">
+  <meta name="twitter:image" content="https://luisrc722.github.io/assets/social-card.png">
+  <script src="../script.js?v=api-seo-1" defer></script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Audio preparado para equipos antiguos",
+  "description": "Legacy Audio Provisioner: herramienta Rust para organizar y convertir archivos de audio, con backup, checkpoints y verificación.",
+  "url": "https://luisrc722.github.io/casos/audio.html",
+  "inLanguage": "es-MX",
+  "author": {
+    "@type": "Person",
+    "name": "Luis Roldán Camacho",
+    "url": "https://luisrc722.github.io/"
+  }
+}</script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Luis Roldán Camacho, inicio"><span class="brand-mark" aria-hidden="true">lr.</span><span>luisrc722</span></a>
+      <div class="header-controls"><button class="theme-toggle" type="button" hidden><span aria-hidden="true">◐</span><span class="theme-label">Cambiar modo</span></button><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menú</button></div>
+      <nav id="site-nav" aria-label="Navegación principal"><a href="../index.html#proyectos">Proyectos</a><a href="../index.html#experiencia">Enfoque</a><a href="../index.html#contacto">Contacto</a></nav>
+    </div>
+  </header>
+  <main id="contenido" class="container case-main" tabindex="-1">
+    <a class="text-link case-back" href="../index.html#proyectos">Volver a los proyectos</a>
+    <header class="case-hero"><p class="eyebrow">Herramienta pública · Rust</p><h1>Audio preparado para equipos antiguos</h1><p class="case-intro">Automatizar un trabajo concreto: preparar archivos para equipos de audio con restricciones de formato, nombres y organización.</p><dl class="case-facts"><div><dt>Proyecto</dt><dd>Legacy Audio Provisioner</dd></div><div><dt>Tecnologías</dt><dd>Rust · FFmpeg · archivos USB</dd></div><div><dt>Estado</dt><dd>Código público; demo física pendiente</dd></div></dl></header>
+    <div class="case-body">
+<section aria-labelledby="problema"><h2 id="problema">Compatibilidad antes que cantidad</h2><p>Un archivo que se reproduce en una computadora puede no funcionar en un estéreo antiguo. La organización de carpetas, los nombres y el formato también forman parte del problema.</p><div class="case-flow" aria-label="Proceso de preparación de audio"><span>Inspeccionar archivos</span><span>Respaldar y planear</span><span>Organizar o convertir</span><span>Verificar resultado</span></div></section>
+<section aria-labelledby="decisiones"><h2 id="decisiones">Decisiones de la herramienta</h2><div class="case-columns"><article><h3>Preparar antes de modificar</h3><p>El proyecto separa inspección y plan de las operaciones que cambian archivos. Incluye modo de simulación y un flujo de respaldo previo.</p></article><article><h3>Dejar evidencia y poder continuar</h3><p>Manifiestos, hashes y checkpoints permiten revisar lo procesado y reanudar el trabajo. FFprobe clasifica y FFmpeg copia o convierte según el plan.</p></article></div></section>
+<section aria-labelledby="alcance"><h2 id="alcance">Resultado y alcance</h2><p>El repositorio contiene la implementación Rust, documentación operativa y módulos de backup, verificación y recuperación. Es un caso de automatización que conecta desarrollo con operación y compatibilidad de equipos.</p><p>La revisión del portafolio inspeccionó código y documentación. No volvió a ejecutar operaciones sobre USB ni acredita que todos los modelos de estéreo sean compatibles. La siguiente demostración útil es un antes y después con archivos de prueba y un equipo identificado.</p><div class="actions"><a class="button primary" href="https://github.com/luisrc722/legacy-audio-provisioner">Explorar código y documentación</a></div></section></div>
+    <aside class="case-contact" aria-labelledby="conversar"><h2 id="conversar">Hablemos del problema que quieres resolver.</h2><div class="actions"><a class="button primary" href="mailto:luisrc722@gmail.com">Escribirme</a><a class="button secondary" href="tel:+525511350029">Llamarme</a></div></aside>
+  </main>
+  <footer class="container site-footer"><p>© <span id="year">2026</span> Luis Roldán Camacho</p><a href="../index.html">Portafolio</a><a href="https://github.com/luisrc722">GitHub</a></footer>
+</body>
+</html>

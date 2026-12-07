@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Arduino: comparar y medir en placa · Luis Roldán Camacho</title>
+<meta content="Resultados registrados en Arduino UNO R3: eco UART con Rust y comparación entre sondeo e interrupciones, con límites de la medición." name="description"/>
+<meta content="Luis Roldán Camacho" name="author"/>
+<meta content="#09131b" name="theme-color"/>
+<link href="https://luisrc722.github.io/casos/arduino.html" rel="canonical"/>
+<link href="../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="../styles.css?v=galeria-1" rel="stylesheet"/>
+<meta content="article" property="og:type"/>
+<meta content="es_MX" property="og:locale"/>
+<meta content="Arduino: comparar y medir en placa" property="og:title"/>
+<meta content="Resultados registrados en Arduino UNO R3: eco UART con Rust y comparación entre sondeo e interrupciones, con límites de la medición." property="og:description"/>
+<meta content="https://luisrc722.github.io/casos/arduino.html" property="og:url"/>
+<meta content="https://luisrc722.github.io/assets/social-card.png" property="og:image"/>
+<meta content="Luis Roldán Camacho: software, herramientas y experimentación" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Arduino: comparar y medir en placa" name="twitter:title"/>
+<meta content="Resultados registrados en Arduino UNO R3: eco UART con Rust y comparación entre sondeo e interrupciones, con límites de la medición." name="twitter:description"/>
+<meta content="https://luisrc722.github.io/assets/social-card.png" name="twitter:image"/>
+<script defer="" src="../script.js?v=api-seo-1"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Arduino: comparar y medir en placa", "description": "Resultados registrados en Arduino UNO R3: eco UART con Rust y comparación entre sondeo e interrupciones, con límites de la medición.", "url": "https://luisrc722.github.io/casos/arduino.html", "inLanguage": "es-MX", "author": {"@type": "Person", "name": "Luis Roldán Camacho", "url": "https://luisrc722.github.io/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
+<div class="container header-inner">
+<a aria-label="Luis Roldán Camacho, inicio" class="brand" href="../index.html"><span aria-hidden="true" class="brand-mark">lr.</span><span>luisrc722</span></a>
+<div class="header-controls"><button class="theme-toggle" hidden="" type="button"><span aria-hidden="true">◐</span><span class="theme-label">Cambiar modo</span></button><button aria-controls="site-nav" aria-expanded="false" class="menu-toggle" hidden="" type="button">Menú</button></div>
+<nav aria-label="Navegación principal" id="site-nav"><a href="../index.html#proyectos">Proyectos</a><a href="../index.html#experiencia">Enfoque</a><a href="../index.html#contacto">Contacto</a></nav>
+</div>
+</header>
+<main class="container case-main" id="contenido" tabindex="-1"><a class="text-link case-back" href="../index.html#galeria">Volver a la galería</a><header class="case-hero"><p class="eyebrow">Hardware y comunicación serie · C/C++ / Rust</p><h1>Arduino: comparar y medir en placa</h1><p class="case-intro">Adaptar ejemplos, cargar firmware y comprobar la respuesta física de una placa, conservando lecturas y resultados en lugar de inferir funcionamiento desde una compilación.</p><dl class="case-facts"><div><dt>Placa</dt><dd>Arduino UNO R3</dd></div><div><dt>Registro</dt><dd>20 de octubre de 2026</dd></div><div><dt>Alcance</dt><dd>Eco UART y recepción por interrupción</dd></div></dl></header><div class="case-body">
+<section aria-labelledby="proceso"><h2 id="proceso">De compilar a observar</h2><p>Preparé implementaciones comparables en C/C++ y Rust a partir de ejemplos existentes. Separé compilación, carga, lectura posterior y observación física; cada una responde una pregunta distinta.</p><div aria-label="Etapas de comprobación de Arduino" class="case-flow"><span>Compilar</span><span>Cargar y verificar</span><span>Enviar bytes</span><span>Comparar la respuesta</span></div></section>
+<section aria-labelledby="resultados"><h2 id="resultados">Bytes recibidos con los mismos estímulos</h2><p>Comparación física registrada a 9600 baudios, 8N1. Las barras muestran bytes devueltos en dos ráfagas; no son mediciones de latencia.</p><div aria-label="Ráfaga de 32 bytes: sondeo devuelve 3, interrupción devuelve 32. Ráfaga de 80 bytes: sondeo devuelve 3, interrupción devuelve 63 y cuenta 17 descartes." class="measurement" role="img">
+<h3>Ráfaga de 32 bytes</h3><div class="measurement-row"><span>Sondeo</span><div class="measurement-track"><span style="width:9.375%"></span></div><strong>3 / 32</strong></div><div class="measurement-row"><span>Interrupción</span><div class="measurement-track secondary"><span style="width:100%"></span></div><strong>32 / 32</strong></div>
+<h3>Ráfaga de 80 bytes</h3><div class="measurement-row"><span>Sondeo</span><div class="measurement-track"><span style="width:3.75%"></span></div><strong>3 / 80</strong></div><div class="measurement-row"><span>Interrupción</span><div class="measurement-track secondary"><span style="width:78.75%"></span></div><strong>63 / 80</strong></div>
+</div><p>En la ráfaga larga, la versión por interrupción registró 17 descartes de su cola. El eco espaciado y la recuperación fueron correctos en ambas variantes.</p><a class="text-link" href="../data/arduino-uart.json">Consultar resultados y procedencia en JSON</a></section>
+<section aria-labelledby="eco"><h2 id="eco">Un recorrido completo de eco</h2><dl class="case-results"><div><dt>Eco por bytes Rust</dt><dd>8 de 8 casos registrados, con los mismos bytes de entrada y salida que las variantes anteriores.</dd></div><div><dt>Tamaño del firmware</dt><dd>2452 bytes de Flash y 63 bytes de RAM estática. No se midió el máximo de pila.</dd></div><div><dt>Comprobación física</dt><dd>Carga y lectura posterior verificadas en el registro conservado.</dd></div></dl></section>
+<section aria-labelledby="limites"><h2 id="limites">Cómo interpretar el ensayo</h2><p>Fue una sesión por firmware, en orden fijo y con iguales estímulos. El resultado funcional está registrado; la temporización quedó inconclusa. No estima fiabilidad estadística ni acredita superioridad general de un lenguaje.</p><p>La gráfica se construye con los datos conservados del ensayo, sin fabricar una fotografía de la placa ni repetir cargas de firmware. La información pública excluye números de serie USB y rutas del equipo.</p></section></div><aside aria-labelledby="conversar" class="case-contact"><h2 id="conversar">Hablemos del problema que quieres resolver.</h2><div class="actions"><a class="button primary" href="mailto:luisrc722@gmail.com">Escribirme</a><a class="button secondary" href="tel:+525511350029">Llamarme</a></div></aside></main>
+<footer class="container site-footer"><p>© <span id="year">2026</span> Luis Roldán Camacho</p><a href="../index.html">Portafolio</a><a href="https://github.com/luisrc722">GitHub</a></footer>
+</body>
+</html>

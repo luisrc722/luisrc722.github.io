@@ -1,0 +1,61 @@
+{
+  "date": "2026-10-20",
+  "board": "Arduino UNO R3",
+  "status": "FUNCTIONAL_PASS_TIMING_INCONCLUSIVE",
+  "session": {
+    "baud": 9600,
+    "framing": "8N1",
+    "captures": 2,
+    "retries": 0,
+    "identical_payloads": true,
+    "independent_units": "one physical session per firmware, fixed order; case checks are not independent replicates"
+  },
+  "polling": {
+    "short_burst": {
+      "sent": 32,
+      "echoed": 3,
+      "missing": 29,
+      "software_drops": null
+    },
+    "overflow_burst": {
+      "sent": 80,
+      "echoed": 3,
+      "missing": 77,
+      "software_drops": null
+    },
+    "functional_status": "PASS",
+    "spaced_echo_and_recovery": "exact"
+  },
+  "interrupt": {
+    "short_burst": {
+      "sent": 32,
+      "echoed": 32,
+      "missing": 0,
+      "software_drop_delta": 0
+    },
+    "overflow_burst": {
+      "sent": 80,
+      "echoed": 63,
+      "missing": 17,
+      "software_drop_delta": 17
+    },
+    "functional_status": "PASS",
+    "spaced_echo_and_recovery": "exact"
+  },
+  "byte_echo": {
+    "status": "PASS_8_OF_8",
+    "flash_bytes": 2452,
+    "static_ram_bytes": 63,
+    "stack_peak": "NOT_MEASURED"
+  },
+  "limits": [
+    "Una sesión por variante, orden fijo, no repetición estadística.",
+    "Resultado funcional registrado; temporización inconclusa.",
+    "No prueba de superioridad general de un lenguaje ni de un arreglo upstream."
+  ],
+  "provenance": {
+    "rx_record_sha256": "8e1f918bf2e70f6b334501c35943352af0dc1b6e3d37a2cf4346dc05728330f6",
+    "byte_echo_record_sha256": "84349e5b93585b392a533eeab00ccd69fc065ee1202a923e6a9823c1488640bb",
+    "note": "Selección de resultados históricos; se excluyen identidad USB, rutas de host y archivos binarios."
+  }
+}

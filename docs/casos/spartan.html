@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Spartan Suite: interfaces dentro del juego · Luis Roldán Camacho</title>
+<meta content="Capturas reales de la interfaz nativa de Spartan Suite: ajustes del HUD y taller con vista del traje, registradas en un entorno de prueba." name="description"/>
+<meta content="Luis Roldán Camacho" name="author"/>
+<meta content="#09131b" name="theme-color"/>
+<link href="https://luisrc722.github.io/casos/spartan.html" rel="canonical"/>
+<link href="../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="../styles.css?v=galeria-1" rel="stylesheet"/>
+<meta content="article" property="og:type"/>
+<meta content="es_MX" property="og:locale"/>
+<meta content="Spartan Suite: interfaces dentro del juego" property="og:title"/>
+<meta content="Capturas reales de la interfaz nativa de Spartan Suite: ajustes del HUD y taller con vista del traje, registradas en un entorno de prueba." property="og:description"/>
+<meta content="https://luisrc722.github.io/casos/spartan.html" property="og:url"/>
+<meta content="https://luisrc722.github.io/assets/social-card.png" property="og:image"/>
+<meta content="Luis Roldán Camacho: software, herramientas y experimentación" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Spartan Suite: interfaces dentro del juego" name="twitter:title"/>
+<meta content="Capturas reales de la interfaz nativa de Spartan Suite: ajustes del HUD y taller con vista del traje, registradas en un entorno de prueba." name="twitter:description"/>
+<meta content="https://luisrc722.github.io/assets/social-card.png" name="twitter:image"/>
+<script defer="" src="../script.js?v=api-seo-1"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Spartan Suite: interfaces dentro del juego", "description": "Capturas reales de la interfaz nativa de Spartan Suite: ajustes del HUD y taller con vista del traje, registradas en un entorno de prueba.", "url": "https://luisrc722.github.io/casos/spartan.html", "inLanguage": "es-MX", "author": {"@type": "Person", "name": "Luis Roldán Camacho", "url": "https://luisrc722.github.io/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
+<div class="container header-inner">
+<a aria-label="Luis Roldán Camacho, inicio" class="brand" href="../index.html"><span aria-hidden="true" class="brand-mark">lr.</span><span>luisrc722</span></a>
+<div class="header-controls"><button class="theme-toggle" hidden="" type="button"><span aria-hidden="true">◐</span><span class="theme-label">Cambiar modo</span></button><button aria-controls="site-nav" aria-expanded="false" class="menu-toggle" hidden="" type="button">Menú</button></div>
+<nav aria-label="Navegación principal" id="site-nav"><a href="../index.html#proyectos">Proyectos</a><a href="../index.html#experiencia">Enfoque</a><a href="../index.html#contacto">Contacto</a></nav>
+</div>
+</header>
+<main class="container case-main" id="contenido" tabindex="-1"><a class="text-link case-back" href="../index.html#galeria">Volver a la galería</a><header class="case-hero"><p class="eyebrow">Interfaz y herramientas de juego · Java / Fabric</p><h1>Spartan Suite: interfaces dentro del juego</h1><p class="case-intro">Diseñar controles que expliquen el estado del traje, permitan configurar el HUD y respondan a cambios de contexto sin ejecutar una acción desactualizada.</p><dl class="case-facts"><div><dt>Papel</dt><dd>Desarrollo, integración y pruebas con asistencia de IA</dd></div><div><dt>Entorno</dt><dd>Minecraft 26.3 · Fabric · Java 25</dd></div><div><dt>Muestras</dt><dd>Revisión nativa · 16 de noviembre de 2026</dd></div></dl></header><div class="case-body">
+<section aria-labelledby="muestras"><h2 id="muestras">Muestras de la interfaz real</h2><p>Capturas conservadas de un entorno de prueba aislado. Muestran el trabajo dentro de Minecraft, con sus estados y mensajes reales.</p><div class="project-gallery">
+<figure><a href="../assets/spartan-hud.png"><img alt="Pantalla nativa de Spartan Suite con ajustes del HUD, color, balanceo, barras y guardado." decoding="async" height="768" loading="lazy" src="../assets/spartan-hud.png" width="1024"/></a><figcaption>Ajustes del HUD: aspecto, indicadores, posición y escala. Captura de la revisión del 16 de noviembre.</figcaption></figure>
+<figure><a href="../assets/spartan-workshop.png"><img alt="Taller Spartan con inventario, materiales y vista tridimensional del traje; aparece un aviso al cambiar la selección." decoding="async" height="768" loading="lazy" src="../assets/spartan-workshop.png" width="1024"/></a><figcaption>Taller con vista del traje y materiales. El aviso inferior corresponde al rechazo de una acción tras cambiar la selección; forma parte del estado comprobado.</figcaption></figure>
+</div></section>
+<section aria-labelledby="decisiones"><h2 id="decisiones">Decisiones de interacción</h2><div class="case-columns"><article><h3>Estado y controles juntos</h3><p>El HUD y los paneles hacen visibles equipo, energía y configuración. Los ajustes y las acciones tienen un lugar definido, con navegación y componentes nativos del juego.</p></article><article><h3>Comprobar antes de aplicar</h3><p>La selección, el equipo y la autoridad del servidor pueden cambiar mientras un menú está abierto. Las pruebas incluyen controles bloqueados y borradores de Guardar y Cancelar.</p></article></div></section>
+<section aria-labelledby="alcance"><h2 id="alcance">Qué respaldan estas muestras</h2><p>El registro de esa revisión documenta 21 escenas con ratón y deslizadores reales, dos escalas GUI, guardado de preferencias y pruebas de permiso y cancelación. Se conserva como evidencia histórica; no se volvió a ejecutar el juego para preparar esta ficha.</p><p>Las capturas muestran una revisión de interfaz. No acreditan todos los cambios del candidato posterior ni mejoras de FPS. El proyecto es un mod no oficial; Minecraft y otros elementos de sus respectivas marcas conservan sus derechos.</p><p>Se publica esta selección visual, sin distribuir el historial de trabajo, el JAR personal o sus audios.</p></section></div><aside aria-labelledby="conversar" class="case-contact"><h2 id="conversar">Hablemos del problema que quieres resolver.</h2><div class="actions"><a class="button primary" href="mailto:luisrc722@gmail.com">Escribirme</a><a class="button secondary" href="tel:+525511350029">Llamarme</a></div></aside></main>
+<footer class="container site-footer"><p>© <span id="year">2026</span> Luis Roldán Camacho</p><a href="../index.html">Portafolio</a><a href="https://github.com/luisrc722">GitHub</a></footer>
+</body>
+</html>

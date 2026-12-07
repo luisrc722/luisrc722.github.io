@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LMMS-MCP: aportar y comprobar · Luis Roldán Camacho</title>
+  <meta name="description" content="Aportes de Luis Roldán Camacho integrados en LMMS-MCP: detección de plugins Linux y pruebas reales de persistencia y renderizado.">
+  <meta name="author" content="Luis Roldán Camacho">
+  <meta name="theme-color" content="#09131b">
+  <link rel="canonical" href="https://luisrc722.github.io/casos/lmms.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=galeria-1">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="LMMS-MCP: aportar y comprobar · Luis Roldán Camacho">
+  <meta property="og:description" content="Aportes de Luis Roldán Camacho integrados en LMMS-MCP: detección de plugins Linux y pruebas reales de persistencia y renderizado.">
+  <meta property="og:url" content="https://luisrc722.github.io/casos/lmms.html">
+  <meta property="og:image" content="https://luisrc722.github.io/assets/social-card.png">
+  <meta property="og:image:alt" content="Luis Roldán Camacho: software, herramientas y experimentación">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LMMS-MCP: aportar y comprobar">
+  <meta name="twitter:description" content="Aportes de Luis Roldán Camacho integrados en LMMS-MCP: detección de plugins Linux y pruebas reales de persistencia y renderizado.">
+  <meta name="twitter:image" content="https://luisrc722.github.io/assets/social-card.png">
+  <script src="../script.js?v=api-seo-1" defer></script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "LMMS-MCP: aportar y comprobar",
+  "description": "Aportes de Luis Roldán Camacho integrados en LMMS-MCP: detección de plugins Linux y pruebas reales de persistencia y renderizado.",
+  "url": "https://luisrc722.github.io/casos/lmms.html",
+  "inLanguage": "es-MX",
+  "author": {
+    "@type": "Person",
+    "name": "Luis Roldán Camacho",
+    "url": "https://luisrc722.github.io/"
+  }
+}</script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Luis Roldán Camacho, inicio"><span class="brand-mark" aria-hidden="true">lr.</span><span>luisrc722</span></a>
+      <div class="header-controls"><button class="theme-toggle" type="button" hidden><span aria-hidden="true">◐</span><span class="theme-label">Cambiar modo</span></button><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menú</button></div>
+      <nav id="site-nav" aria-label="Navegación principal"><a href="../index.html#proyectos">Proyectos</a><a href="../index.html#experiencia">Enfoque</a><a href="../index.html#contacto">Contacto</a></nav>
+    </div>
+  </header>
+  <main id="contenido" class="container case-main" tabindex="-1">
+    <a class="text-link case-back" href="../index.html#proyectos">Volver a los proyectos</a>
+    <header class="case-hero"><p class="eyebrow">Contribuciones integradas · noviembre de 2026</p><h1>LMMS-MCP: aportar y comprobar</h1><p class="case-intro">Dos cambios enviados a un proyecto existente: encontrar plugins en Linux y comprobar que una composición atraviesa el ciclo completo de MCP y LMMS.</p><dl class="case-facts"><div><dt>Papel</dt><dd>Contribución al proyecto</dd></div><div><dt>Tecnologías</dt><dd>Python · Linux · MCP · LMMS</dd></div><div><dt>Estado</dt><dd>PR #10 y #11 integrados</dd></div></dl></header>
+    <div class="case-body">
+<section aria-labelledby="problema"><h2 id="problema">Del fallo al caso reproducible</h2><p>Una herramienta musical necesita localizar los plugins instalados y conservar lo compuesto. Comprobar una respuesta del servidor no basta para saber si el archivo guardado y el audio resultante son correctos.</p><div class="case-flow" aria-label="Flujo comprobado por la contribución de pruebas"><span>Componer por MCP</span><span>Guardar el proyecto</span><span>Recargar desde disco</span><span>Renderizar audio</span></div></section>
+<section aria-labelledby="aporte"><h2 id="aporte">Mi aportación</h2><div class="case-columns"><article><p class="eyebrow">PR #10</p><h3>Plugins Linux multiarch</h3><p>Añadí búsqueda en la ruta multiarch de LMMS bajo el prefijo del ejecutable, conservando el orden de búsqueda y la configuración explícita. La regresión reproduce el caso que faltaba.</p><a class="text-link" href="https://github.com/ZipseLu/lmms-mcp/pull/10">Ver cambio integrado</a></article><article><p class="eyebrow">PR #11</p><h3>Persistencia y renderizado real</h3><p>La prueba usa cliente y servidor MCP por STDIO, guarda una composición, reemplaza el estado en memoria, vuelve a cargarla y genera audio. Un lector XML independiente comprueba el contenido del proyecto.</p><a class="text-link" href="https://github.com/ZipseLu/lmms-mcp/pull/11">Ver pruebas integradas</a></article></div></section>
+<section aria-labelledby="evidencia"><h2 id="evidencia">Qué quedó documentado</h2><dl class="case-results"><div><dt>PR #10</dt><dd>41 pruebas aprobadas; 5 omitidas.</dd></div><div><dt>PR #11</dt><dd>56 aprobadas; 0 fallidas u omitidas.</dd></div><div><dt>Interacción real</dt><dd>20 llamadas MCP y renderizado WAV en la validación del PR #11.</dd></div></dl><p>Ambos PR fueron integrados el <time datetime="2026-11-24">24 de noviembre de 2026</time>. Estas cifras proceden de los resultados publicados en sus descripciones; no son una ejecución en vivo de este sitio. La validación nativa de plugins fue Linux x86_64; ARM64 se cubrió con fixtures.</p><p>Las versiones anteriores cerradas fueron iteraciones de estos cambios. El <a href="https://github.com/ZipseLu/lmms-mcp/pull/2">PR #2 sobre disponibilidad de plugins</a> continúa abierto según la consulta del 6 de diciembre de 2026.</p></section></div>
+    <aside class="case-contact" aria-labelledby="conversar"><h2 id="conversar">Hablemos del problema que quieres resolver.</h2><div class="actions"><a class="button primary" href="mailto:luisrc722@gmail.com">Escribirme</a><a class="button secondary" href="tel:+525511350029">Llamarme</a></div></aside>
+  </main>
+  <footer class="container site-footer"><p>© <span id="year">2026</span> Luis Roldán Camacho</p><a href="../index.html">Portafolio</a><a href="https://github.com/luisrc722">GitHub</a></footer>
+</body>
+</html>

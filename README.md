@@ -1,123 +1,97 @@
-# 🌐 Portafolio Profesional — [luisrc722.github.io](https://luisrc722.github.io)
+# Portafolio de Luis Roldán Camacho
 
-Sitio web personal y portafolio profesional de **Luis Roldán Camacho**, especializado en desarrollo web moderno, **e-commerce headless**, y diseño centrado en rendimiento, accesibilidad y arquitectura limpia.
+Sitio personal en [luisrc722.github.io](https://luisrc722.github.io/), preparado para GitHub Pages desde `main` y `/docs`. HTML, CSS y JavaScript nativo, sin build ni dependencias. El panel de datos consulta opcionalmente la API pública de GitHub desde el navegador.
 
-El proyecto está construido íntegramente con **HTML5, CSS3 y JavaScript nativo**, sin dependencias externas, optimizado para **GitHub Pages** desde la carpeta `/docs/`.
+## Contenido
 
----
+- Sinter: fuentes y validación pública de un runtime experimental Rust/Java. Las 137 pruebas Rust y 15 comprobaciones Java se atribuyen al snapshot preparado el 2 de diciembre de 2026. No constituyen medición de rendimiento en Minecraft.
+- Horizon: contribución integrada en el PR #15828 el 15 de noviembre de 2026, conservada en [GitLab, commit 49c37c8](https://gitlab.com/horizon-rust/horizon/-/commit/49c37c8967b5d6d9787391f95148ede293928533). Formato JSON, verificador Python, documentación y pruebas para registrar revisiones de alcance acotado con commits completos y SHA-256. Atribución y colaboración de Codex visibles; no certifica la seguridad del proyecto.
+- Motor de exámenes: proyecto Python/CLI disponible en `luisrc722/motor_examen` (el antiguo enlace `pythontest` redirige allí).
+- Código del propio portafolio, enfoque de trabajo y contacto por LinkedIn y GitHub.
 
-## 📁 Estructura del proyecto
+El contacto muestra el correo y teléfono confirmados expresamente por el titular. No se incluye el PDF del CV. Se retiraron las imágenes aleatorias, la referencia a un manifest inexistente y los proyectos descartados por el titular.
 
-```bash
-/
-├── docs/
-│   ├── index.html         # Página principal del portafolio
-│   ├── styles.css         # Hoja de estilos principal
-│   ├── script.js          # Scripts globales (utilidades y UI)
-│   ├── /assets/           # Imágenes e íconos
-│   │   ├── favicon.svg
-│   │   ├── favicon.png
-│   │   ├── og-cover.png
-│   │   └── /projects/
-│   │       ├── barbarian-cover.jpg
-│   │       ├── python-utils.jpg
-│   │       └── site-cover.jpg
-│   └── /cv/
-│       └── Luis_Roldan_CV.pdf
-├── LICENSE                # Licencia MIT
-└── README.md              # Documentación del repositorio
+## Estructura
+
+```text
+docs/
+  index.html             Página principal
+  styles.css             Temas, diseño adaptable, impresión y movimiento reducido
+  script.js              Menú móvil, preferencia de tema y estado de navegación
+  404.html               Página de error para GitHub Pages
+  robots.txt
+  sitemap.xml
+  .nojekyll              Publicación de los archivos estáticos sin Jekyll
+  assets/favicon.svg
+  assets/social-card.png
 ```
 
----
+## Vista local
 
-## 🧠 Descripción general
+Desde el repositorio:
 
-El portafolio presenta los proyectos, experiencia y stack de tecnologías utilizados por **Luis Roldán Camacho**, desarrollador enfocado en soluciones headless y experiencias interactivas fluidas.
+```sh
+python3 -m http.server 8765 --bind 127.0.0.1 --directory docs
+```
 
-El diseño combina una estética moderna con simplicidad funcional.
-El código se estructura bajo **principios de mantenibilidad y validación W3C**, garantizando compatibilidad total con navegadores modernos.
+Abrir `http://127.0.0.1:8765/`. El servidor simple permite revisar `404.html` directamente, pero no reproduce el enrutamiento 404 propio de GitHub Pages.
 
----
+## Comportamiento y accesibilidad
 
-## ⚙️ Tecnologías y estándares aplicados
+Todas las secciones y enlaces funcionan como HTML nativo, incluso sin JavaScript. El menú completo permanece visible si no se carga el script. Con JavaScript se habilitan el menú móvil (Escape cierra y devuelve foco), el tema y la actualización del año.
 
-| Área              | Descripción                                                                     |
-| ----------------- | ------------------------------------------------------------------------------- |
-| **Frontend**      | HTML5 semántico, CSS3 moderno (variables, grid, flexbox), JavaScript ES6 nativo |
-| **Accesibilidad** | Contraste alto, scroll suave, foco visible y navegación por teclado             |
-| **SEO**           | Metadatos Open Graph, Twitter Card y JSON-LD (Schema.org Person)                |
-| **Diseño**        | Responsive, tipografía del sistema, glass minimal y dark mode automático        |
-| **Hosting**       | GitHub Pages (build estático desde `/docs/`)                                    |
-| **Optimización**  | Recursos locales, sin frameworks ni dependencias externas                       |
+La paleta combina azul y verde con esquinas rectas en tarjetas, botones y controles. El selector permite alternar entre modo nocturno e iluminado.
 
----
+El tema sigue inicialmente la preferencia del sistema y guarda una elección explícita en `localStorage` bajo `portfolio-theme`. Si el almacenamiento está bloqueado, funciona durante la sesión. No hay cookies, formularios, analítica ni service worker. El hosting de GitHub tiene su propia política de registros.
 
-## 🧩 Contenido del sitio
+Hay enlace para saltar al contenido, foco visible, jerarquía de encabezados, controles etiquetados, tamaños adaptables, estilo de impresión y soporte de `prefers-reduced-motion`. Las mejoras no son una declaración de conformidad formal con WCAG.
 
-| Sección                  | Descripción                                                         |
-| ------------------------ | ------------------------------------------------------------------- |
-| **Hero**                 | Presentación profesional y resumen técnico del enfoque de trabajo.  |
-| **Proyectos destacados** | Selección de repositorios y trabajos (Barbarian, pythontest, etc.). |
-| **Experiencia y stack**  | Detalle de tecnologías, metodologías y arquitectura utilizada.      |
-| **Contacto**             | Enlaces a correo, LinkedIn y repositorio GitHub.                    |
+## Publicación y límites del host
 
----
+Este proyecto conserva GitHub Pages; no requiere un servicio nuevo. Verificar en Settings → Pages que la fuente sea la rama `main`, carpeta `/docs`, antes de publicar los cambios autorizados. No se ha añadido un workflow de Actions ni cambiado la configuración remota.
 
-## 🚀 Despliegue en GitHub Pages
+GitHub Pages sirve contenido estático: permite esta interfaz, archivos públicos, páginas de proyectos y un dominio propio opcional. Un backend, envío de formularios o almacenamiento de usuarios requerirían un servicio adicional; este sitio no los necesita. No guardar claves ni información privada en `docs/`.
 
-1. **Verifica la fuente de publicación:**
+- [Qué es GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
+- [Límites del servicio](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
 
-   * Ir a **Settings → Pages**
-   * En “Source”: selecciona
-     **Branch:** `main`
-     **Folder:** `/docs`
+## Verificación y mantenimiento
 
-2. **Sube los archivos al repositorio:**
+Revisar sintaxis JavaScript con `node --check docs/script.js` y espacios con `git diff --check`. Comprobar también enlaces internos, recursos, vistas de escritorio y móvil, tema persistente, menú con teclado y navegación atrás/adelante.
 
-   ```bash
-   git add .
-   git commit -m "Publicación inicial del portafolio"
-   git push origin main
-   ```
+Al cambiar proyectos, actualizar texto y enlaces desde sus fuentes públicas. Si cambian los resultados de Sinter, actualizar su fecha y contexto; no tratarlos como cifras en vivo. `assets/social-card.png` es una imagen local de 1200×630 para compartir. La vista previa de cada red depende de su caché. La página 404 usa rutas absolutas porque este es el sitio raíz de la cuenta.
 
-3. GitHub generará el sitio automáticamente en:
+## Panel público de GitHub
 
-   ```
-   https://luisrc722.github.io/
-   ```
+`docs/github.js` consulta metadatos y lenguajes de los tres repositorios seleccionados, sin token y sin enviar cookies. Hace hasta seis solicitudes al entrar en el panel; guarda respuestas completas durante 30 minutos y limita la actualización manual a una vez por minuto. La API pública tiene límites por IP.
 
----
+`docs/data/github.json` conserva la consulta usada para generar las cifras iniciales del HTML, con fecha por repositorio. Las cifras se pueden leer sin JavaScript. Las estrellas y forks son valores reales, incluidos ceros. Los porcentajes son bytes de código, no nivel de competencia. La caché caducada válida se conserva como respaldo mientras se intenta revalidar, y no sustituye una consulta más nueva del HTML. Si falla un repositorio se conserva su información anterior; los otros pueden actualizarse. Un timeout, límite de API o caché inválida no ocultan los proyectos ni inventan datos. Los textos remotos se insertan como texto.
 
-## 🧰 Mantenimiento
+Pruebas del panel: `node --test tests/github.test.cjs`.
 
-| Tarea                         | Acción recomendada                                                                                  |
-| ----------------------------- | --------------------------------------------------------------------------------------------------- |
-| **Actualizar año del footer** | Automático (manejado por `script.js`).                                                              |
-| **Actualizar CV**             | Sustituir el archivo `/docs/cv/Luis_Roldan_CV.pdf`.                                                 |
-| **Agregar proyectos**         | Copiar una tarjeta `<article>` en `index.html` dentro de `#proyectos`.                              |
-| **Optimizar imágenes**        | Usar `.jpg` o `.webp` comprimidas (< 250 KB).                                                       |
-| **Validar HTML/CSS**          | [W3C Validator](https://validator.w3.org/) / [CSS Validator](https://jigsaw.w3.org/css-validator/). |
-| **Analítica (opcional)**      | Integrar Google Analytics o Plausible con `<script async>`.                                         |
+## SEO técnico y límites de comprobación
 
----
+El HTML contiene el nombre, descripción, encabezados, enlaces de proyectos y contacto, además de canonical, Open Graph, tarjeta social local y JSON-LD ProfilePage/Person con perfiles ya públicos. No depende de la API para ser leído. robots.txt permite rastrear el sitio y apunta al sitemap. La página 404 y la vista previa auxiliar llevan noindex; la página principal que se publica no.
 
-## 📈 Roadmap (Mejoras futuras)
+Los metadatos y el sitemap facilitan interpretación y descubrimiento; no garantizan indexación, resultados enriquecidos ni posiciones. Después de publicar conviene comprobar la URL canónica real, el estado HTTP de las rutas y la indexación en Search Console. No se configuró una propiedad, enviaron datos ni solicitaron rastreos desde esta tarea.
 
-* [ ] Implementar **modo claro/oscuro manual** con toggle.
-* [ ] Agregar **bitácora técnica o blog** (`/docs/blog/`).
-* [ ] Incluir **animaciones GSAP o Framer Motion**.
-* [ ] Configurar **manifest.json** para compatibilidad PWA.
-* [ ] Incorporar **métricas ligeras** (Plausible / GoatCounter).
+Fuentes: [API de repositorios](https://docs.github.com/en/rest/repos/repos), [límites REST](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api), [guía SEO de Google](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) y [datos de perfil](https://developers.google.com/search/docs/appearance/structured-data/profile-page).
 
----
+La contribución a Horizon se muestra con evidencia del commit de GitLab, separada del panel de estadísticas de los tres repositorios GitHub. No se atribuyen a esta contribución las estrellas, forks o lenguajes de todo Horizon.
 
-## 🪪 Créditos y licencia
+## Casos y perfil mixto
 
-**Autor:** [Luis Roldán Camacho](https://www.linkedin.com/in/luis-roldan-camacho/)
-**GitHub:** [@luisrc722](https://github.com/luisrc722)
-**Licencia:** [MIT License](https://opensource.org/licenses/MIT) — libre uso con atribución.
+La portada prioriza desarrollo, automatización y apoyo de TI. Se añaden seis fichas estáticas con título, descripción, canonical, datos estructurados y enlaces en sitemap:
 
----
+- `docs/casos/lmms.html`: PR #10 y #11 integrados, resultados atribuidos a sus descripciones; #2 abierto según consulta del 6 de diciembre de 2026.
+- `docs/casos/audio.html`: Legacy Audio Provisioner, decisiones del flujo y límites de validación física.
+- `docs/casos/contactos.html`: tecnología neutral de contactos, repositorio independiente MIT y ejemplo ficticio. No expone nombres de organizaciones, datos reales ni un repositorio inexistente.
+- `docs/casos/sync.html`: aprendizaje aplicado, requisitos, pruebas y colaboración con IA; enlaza la evidencia pública de Sinter sin publicar el vault.
 
-> *“El código limpio no solo ejecuta instrucciones: comunica propósito.”*
-> — **Luis Roldán Camacho**
+Las fichas reutilizan el tema y los controles existentes. Sus diagramas son HTML/CSS, legibles sin scripts. Las herramientas menores se agrupan en un desplegable nativo. No se añaden servicios, claves, cookies o solicitudes de API. El código del sincronizador se publica en su repositorio independiente; no se copia a `docs/`.
+
+## Galería y fuentes seleccionadas
+
+Se incorporan Spartan Suite y Arduino; los proyectos descartados por el titular quedan fuera. Spartan muestra dos capturas reales de un fixture aislado de la revisión de interfaz nativa del 16 de noviembre de 2026, sin publicar JAR, audios o historial del mod. La ficha identifica el estado de rechazo que aparece en el taller. Arduino muestra una gráfica construida con registros físicos del 20 de octubre, con una sesión por variante y temporización inconclusa. El JSON público conserva resultados y hashes de procedencia, sin identificadores USB ni rutas de host.
+
+El sincronizador independiente se enlaza en su repositorio MIT. Sus pruebas y CI corresponden a ese código; no se ofrecen datos de contactos ni interfaz Qt.
