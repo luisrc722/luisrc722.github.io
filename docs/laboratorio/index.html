@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'">
+  <meta name="description" content="Vista previa del portafolio de Luis: explora proyectos por área y prueba una demostración con contactos ficticios.">
+  <meta name="theme-color" content="#09131b">
+  <title>Laboratorio del portafolio — Luis Roldán Camacho</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="../script.js" defer></script>
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="preview-strip"><div class="container"><span>Vista previa en desarrollo</span><a href="../">Ver portafolio publicado</a></div></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../" aria-label="Luis Roldán Camacho, portafolio"><span class="brand-mark" aria-hidden="true">lr.</span><span>luisrc722</span></a>
+      <div class="header-controls"><button class="theme-toggle" type="button" hidden><span aria-hidden="true">◐</span><span class="theme-label">Cambiar modo</span></button><button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>Menú</button></div>
+      <nav id="site-nav" aria-label="Navegación principal"><a href="#proyectos">Explorar proyectos</a><a href="#demo">Probar una herramienta</a><a href="mailto:luisrc722@gmail.com">Contacto</a></nav>
+    </div>
+  </header>
+  <main id="contenido">
+    <section class="container hero" aria-labelledby="hero-title">
+      <div class="hero-copy"><p class="eyebrow">Luis Roldán Camacho · Desarrollo / Automatización / TI</p><h1 id="hero-title">Ideas que puedes<br><span>ver funcionar.</span></h1><p class="lead">Código, herramientas y experimentos. Explora qué construyo, cómo lo compruebo y qué queda por resolver.</p><div class="actions"><a class="button primary" href="#proyectos">Explorar proyectos</a><a class="button" href="#demo">Probar la demo</a></div><p class="hero-footnote">Una nueva forma de recorrer mi trabajo. La evidencia sigue a un clic.</p></div>
+      <div class="flow-panel">
+        <div class="panel-heading"><span class="eyebrow">Del problema a la evidencia</span><button id="motion-toggle" class="quiet-button" type="button" hidden>Pausar movimiento</button></div>
+        <svg class="flow-art" viewBox="0 0 520 320" role="img" aria-labelledby="flow-title flow-desc">
+          <title id="flow-title">Entender, construir y comprobar</title><desc id="flow-desc">Un recorrido conecta un problema con una implementación y su evidencia. Cada etapa permite volver a la pregunta inicial.</desc>
+          <defs><pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M 26 0 L 0 0 0 26" fill="none" class="grid-line"/></pattern></defs>
+          <rect width="520" height="320" fill="url(#grid)"/>
+          <path class="circuit circuit-back" d="M30 76 H190 V160 H320 V242 H490"/>
+          <path class="circuit circuit-live" d="M30 76 H190 V160 H320 V242 H490"/>
+          <path class="return-line" d="M420 242 V285 H80 V76"/>
+          <g class="flow-node"><rect x="30" y="46" width="136" height="60"/><text x="45" y="70" class="node-kicker">PREGUNTA</text><text x="45" y="92">Entender</text></g>
+          <g class="flow-node"><rect x="204" y="130" width="136" height="60"/><text x="219" y="154" class="node-kicker">IMPLEMENTACIÓN</text><text x="219" y="176">Construir</text></g>
+          <g class="flow-node evidence-node"><rect x="354" y="212" width="136" height="60"/><text x="369" y="236" class="node-kicker">EVIDENCIA</text><text x="369" y="258">Comprobar</text></g>
+          <path class="terminal-mark" d="M390 60 l13 13 -13 13 M422 86 h28"/>
+        </svg>
+        <div class="flow-caption"><span>Requisitos claros.</span><span>Resultados con contexto.</span></div>
+      </div>
+    </section>
+    <section class="container projects-section" id="proyectos" aria-labelledby="projects-title">
+      <div class="section-heading"><div><p class="eyebrow">Encuentra el trabajo que te interesa</p><h2 id="projects-title">Un perfil. Varias formas de resolver.</h2></div><a class="text-link" href="./projects.json">Consultar catálogo JSON</a></div>
+      <div class="filter-toolbar" id="filters" hidden><div class="filter-buttons" role="group" aria-label="Filtrar proyectos por área"><button type="button" data-filter="todos" aria-pressed="true">Todos</button><button type="button" data-filter="desarrollo" aria-pressed="false">Desarrollo</button><button type="button" data-filter="automatizacion" aria-pressed="false">Automatización</button><button type="button" data-filter="ti" aria-pressed="false">Apoyo de TI</button></div><label class="search-label" for="project-search">Buscar por proyecto o tecnología<input id="project-search" type="search" placeholder="Prueba Rust, Python, audio…" maxlength="80"></label></div>
+      <p class="filter-status" id="filter-status" role="status">8 proyectos seleccionados. Cada ficha conserva su alcance y evidencia.</p>
+      <div class="project-grid" id="project-grid">
+        <article class="project-card" data-project="sinter"><div class="card-top"><span class="card-label">Runtime experimental</span><span class="glyph" aria-hidden="true">{ FFM }</span></div><h3>Sinter</h3><p>Un runtime experimental con contratos entre Java y Rust. Pruebas documentadas y rendimiento en juego pendiente de medir.</p><ul class="tags" aria-label="Tecnologías"><li>Rust</li><li>Java</li></ul><a href="https://github.com/luisrc722/sinter-proyect/blob/main/docs/STATUS.md">Ver proyecto y evidencia</a></article>
+        <article class="project-card" data-project="horizon"><div class="card-top"><span class="card-label">Contribución integrada</span><span class="glyph" aria-hidden="true">{ SHA }</span></div><h3>Horizon</h3><p>Formato de registros y verificador para relacionar una revisión con su alcance, commit y hashes de archivos.</p><ul class="tags" aria-label="Tecnologías"><li>Python</li><li>JSON</li><li>Git</li></ul><a href="https://gitlab.com/horizon-rust/horizon/-/commit/49c37c8967b5d6d9787391f95148ede293928533">Ver proyecto y evidencia</a></article>
+        <article class="project-card" data-project="lmms"><div class="card-top"><span class="card-label">Dos aportes integrados</span><span class="glyph" aria-hidden="true">[ STDIO ]</span></div><h3>LMMS-MCP</h3><p>Detección de plugins multiarch y pruebas que guardan, recargan y renderizan con LMMS real.</p><ul class="tags" aria-label="Tecnologías"><li>Python</li><li>Linux</li><li>MCP</li></ul><a href="../casos/lmms.html">Ver proyecto y evidencia</a></article>
+        <article class="project-card" data-project="contactos"><div class="card-top"><span class="card-label">Herramienta reutilizable</span><span class="glyph" aria-hidden="true">{ CSV }</span></div><h3>Sincronizador de contactos</h3><p>Normalización, detección de colisiones y exportación. Código público MIT, con una muestra interactiva más abajo.</p><ul class="tags" aria-label="Tecnologías"><li>Python</li><li>CSV</li><li>vCard</li></ul><a href="../casos/contactos.html">Ver proyecto y evidencia</a></article>
+        <article class="project-card" data-project="audio"><div class="card-top"><span class="card-label">Automatización práctica</span><span class="glyph" aria-hidden="true">[ AUDIO ]</span></div><h3>Audio para equipos antiguos</h3><p>Preparar archivos para restricciones de compatibilidad: inspeccionar, respaldar, organizar y verificar.</p><ul class="tags" aria-label="Tecnologías"><li>Rust</li><li>FFmpeg</li></ul><a href="../casos/audio.html">Ver proyecto y evidencia</a></article>
+        <article class="project-card" data-project="spartan"><div class="card-top"><span class="card-label">Muestra de interfaz</span><span class="glyph" aria-hidden="true">[ HUD ]</span></div><h3>Spartan Suite</h3><p>Interfaces nativas y ajustes del HUD registrados en un entorno de prueba. Capturas con fecha y alcance.</p><ul class="tags" aria-label="Tecnologías"><li>Java</li><li>Fabric</li></ul><a href="../casos/spartan.html">Ver proyecto y evidencia</a></article>
+        <article class="project-card" data-project="arduino"><div class="card-top"><span class="card-label">Experimento en placa</span><span class="glyph" aria-hidden="true">[ UART ]</span></div><h3>Arduino y comunicación serie</h3><p>Resultados físicos de eco y ráfagas en placa. Una sesión por variante y límites de interpretación visibles.</p><ul class="tags" aria-label="Tecnologías"><li>C/C++</li><li>Rust</li><li>UART</li></ul><a href="../casos/arduino.html">Ver proyecto y evidencia</a></article>
+        <article class="project-card" data-project="sync"><div class="card-top"><span class="card-label">Método de trabajo</span><span class="glyph" aria-hidden="true">{ MÉTODO }</span></div><h3>Aprendizaje aplicado</h3><p>Conectar preguntas, fuentes, implementación y comprobación; conservar también los resultados inconclusos.</p><ul class="tags" aria-label="Tecnologías"><li>Documentación</li><li>Pruebas</li></ul><a href="../casos/sync.html">Ver proyecto y evidencia</a></article>
+      </div><p class="empty-state" id="empty-state" hidden>No hay proyectos con esa combinación. Prueba otra búsqueda o cambia el área.</p>
+    </section>
+    <section id="demo" class="demo-section" aria-labelledby="demo-title"><div class="container">
+      <div class="section-heading"><div><p class="eyebrow">Pruébalo aquí · Datos ficticios</p><h2 id="demo-title">De dos listas a una decisión.</h2></div><a class="text-link" href="https://github.com/luisrc722/contact-sync">Explorar el proyecto Python</a></div>
+      <p class="section-intro">Compara teléfonos, detecta coincidencias y separa los casos que necesitan revisión. Cambia los ejemplos y observa el resultado.</p>
+      <noscript><p>La demo necesita JavaScript. Puedes seguir explorando todos los proyectos y consultar el <a href="https://github.com/luisrc722/contact-sync">código Python y sus pruebas</a>.</p></noscript>
+      <form id="contact-form" hidden novalidate>
+        <p class="input-help" id="input-help">Una persona por línea: <code>Nombre; teléfono</code>. Usa ejemplos ficticios. Se comparan los dígitos exactos, con un mínimo de 8 dígitos ASCII; no se infiere el código de país.</p>
+        <div class="input-grid"><label for="master">Lista maestra<span>Lo que ya tienes</span><textarea id="master" name="master" rows="5" maxlength="5000" spellcheck="false" autocomplete="off" aria-describedby="input-help">Ana Ejemplo; +1 (202) 555-0101
+Bruno Demo; +1 (202) 555-0102</textarea></label><label for="incoming">Lista de entrada<span>Lo que quieres comparar</span><textarea id="incoming" name="incoming" rows="5" maxlength="5000" spellcheck="false" autocomplete="off" aria-describedby="input-help">Ana Ejemplo; +1 202-555-0101
+Carla Muestra; +1 (202) 555-0103
+Nombre distinto; +1 202-555-0102
+Dato incompleto; 123
+Carla Muestra; +1 202-555-0103</textarea></label></div>
+        <div class="demo-actions"><button class="button primary" type="submit">Comparar listas</button><button class="button" type="button" id="reset-demo">Restablecer ejemplo</button><span>Solo en esta página. Sin guardar ni enviar tus entradas.</span></div>
+      </form>
+      <p id="demo-status" role="status">La demostración interactiva se activa con JavaScript.</p>
+      <div id="demo-results" hidden><div class="result-metrics"><div><strong id="count-added">0</strong><span>Se agregarían</span></div><div><strong id="count-existing">0</strong><span>Ya existen</span></div><div><strong id="count-review">0</strong><span>Para revisar</span></div></div><div class="table-scroll" tabindex="0" role="region" aria-label="Resultados de la comparación"><table><caption>Decisión por cada fila de entrada</caption><thead><tr><th scope="col">Contacto de entrada</th><th scope="col">Dígitos comparados</th><th scope="col">Decisión</th></tr></thead><tbody id="result-rows"></tbody></table></div></div>
+      <details class="demo-limits"><summary>Qué comprueba esta demostración</summary><p>Esta muestra en JavaScript compara un subconjunto de las reglas del proyecto Python. Una coincidencia de teléfono con nombre distinto se separa para revisión. No valida que un número exista o pertenezca a una persona, ni sincroniza con Google ni escribe archivos. El código completo añade persistencia, exportadores y controles que no se ejecutan aquí.</p></details>
+    </div></section>
+    <section class="container contact-section"><p class="eyebrow">Desarrollo, automatización y apoyo de TI</p><h2>Hablemos de lo que necesitas resolver.</h2><div class="actions"><a class="button primary" href="mailto:luisrc722@gmail.com">luisrc722@gmail.com</a><a class="button" href="tel:+525511350029">+52 55 1135 0029</a></div></section>
+  </main><footer class="container footer"><span>Luis Roldán Camacho · <span id="year">2026</span></span><a href="../">Volver al portafolio</a></footer>
+</body>
+</html>

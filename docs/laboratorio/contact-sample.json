@@ -1,0 +1,6 @@
+{
+  "fictional": true,
+  "master": "Ana Ejemplo; +1 (202) 555-0101\nBruno Demo; +1 (202) 555-0102",
+  "incoming": "Ana Ejemplo; +1 202-555-0101\nCarla Muestra; +1 (202) 555-0103\nNombre distinto; +1 202-555-0102\nDato incompleto; 123\nCarla Muestra; +1 202-555-0103",
+  "expected": {"added": 1, "existing": 2, "review": 2}
+}

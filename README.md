@@ -95,3 +95,13 @@ Las fichas reutilizan el tema y los controles existentes. Sus diagramas son HTML
 Se incorporan Spartan Suite y Arduino; los proyectos descartados por el titular quedan fuera. Spartan muestra dos capturas reales de un fixture aislado de la revisión de interfaz nativa del 16 de noviembre de 2026, sin publicar JAR, audios o historial del mod. La ficha identifica el estado de rechazo que aparece en el taller. Arduino muestra una gráfica construida con registros físicos del 20 de octubre, con una sesión por variante y temporización inconclusa. El JSON público conserva resultados y hashes de procedencia, sin identificadores USB ni rutas de host.
 
 El sincronizador independiente se enlaza en su repositorio MIT. Sus pruebas y CI corresponden a ese código; no se ofrecen datos de contactos ni interfaz Qt.
+
+## Vista previa interactiva
+
+`/laboratorio/` reúne la primera propuesta visual: ocho proyectos con filtros por área y búsqueda, catálogo público JSON, diagrama SVG con pausa y una demostración de comparación de contactos ficticios. La portada anterior se conserva. Esta ruta lleva `noindex` y no se incluye en el sitemap durante su revisión.
+
+El contenido de las tarjetas está presente en HTML. Los filtros se habilitan cuando carga y se valida `projects.json`; si falla, siguen disponibles todas las fichas. El movimiento sigue `prefers-reduced-motion` y puede pausarse. No se han añadido dependencias ni un proceso de compilación.
+
+La demo se ejecuta en memoria, sin guardar entradas ni enviarlas. Se usa el formato sencillo `Nombre; teléfono` por línea, hasta 5000 caracteres por lista; no es un lector CSV completo. Compara dígitos ASCII exactos, mínimo ocho, sin inferir país. Una colisión de teléfono con nombre distinto se presenta para revisión y no como alta. La muestra JavaScript solo adapta un subconjunto del proyecto Python; no persiste, exporta ni sincroniza con Google. El formulario bloquea transmisiones mediante CSP `form-action 'none'` y los resultados usan nodos de texto.
+
+Pruebas de la muestra: `node --test tests/laboratorio.test.mjs`. Las comprobaciones de normalización ASCII pueden contrastarse con `NormalizationService` del repositorio público de contactos. La comparación de nombres para revisión es una presentación adicional de esta demo, no una regla atribuida al núcleo Python.
