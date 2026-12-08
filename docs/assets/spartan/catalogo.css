@@ -1,0 +1,54 @@
+.catalog-emblem {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1fr) minmax(0, 2fr);
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 2.75rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  padding: clamp(1rem, 3vw, 1.8rem);
+}
+
+.spartan-catalog figure { margin: 0; }
+.spartan-catalog figure a { display: block; }
+.spartan-catalog img { display: block; width: 100%; height: auto; }
+.spartan-catalog figcaption { padding-top: .7rem; }
+.spartan-catalog figcaption strong,
+.spartan-catalog figcaption span { display: block; }
+.spartan-catalog figcaption span { color: var(--muted); }
+.catalog-emblem .eyebrow { margin-bottom: .75rem; }
+.catalog-emblem p:last-child { margin-bottom: 0; }
+
+.catalog-sprites {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .75rem;
+  margin-block: 1rem 2.5rem;
+}
+
+.catalog-sprites figure {
+  display: grid;
+  align-content: start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: .85rem;
+}
+
+.catalog-sprites a { background: var(--surface-raised); }
+.catalog-prototypes .project-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.catalog-prototypes .project-gallery img {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: var(--surface);
+}
+
+@media (max-width: 760px) {
+  .catalog-sprites { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .catalog-prototypes .project-gallery { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 520px) {
+  .catalog-emblem { grid-template-columns: minmax(0, 1fr); }
+  .catalog-emblem figure { max-width: 15rem; }
+}
