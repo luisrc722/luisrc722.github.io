@@ -1,0 +1,11 @@
+{
+  "name": "luisrc722-portfolio-checks",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/github.test.cjs tests/laboratorio.test.mjs",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}

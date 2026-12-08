@@ -23,7 +23,7 @@
   <meta name="twitter:description" content="Proyectos con código, documentación y resultados con contexto.">
   <meta name="twitter:image" content="https://luisrc722.github.io/assets/social-card.png">
   <meta name="twitter:image:alt" content="Portafolio de Luis Roldán Camacho: Rust, Java, Python y web.">
-  <link rel="stylesheet" href="./styles.css?v=galeria-1">
+  <link rel="stylesheet" href="./styles.css?v=muestras-1">
   <script src="./script.js?v=api-seo-1" defer></script>
   <script src="./github.js?v=api-seo-1" defer></script>
   <script type="application/ld+json">
@@ -58,30 +58,42 @@
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menú</button>
       </div>
       <nav id="site-nav" aria-label="Navegación principal">
-        <a href="#proyectos">Proyectos</a><a href="#galeria">Galería</a><a href="#github-panel">Datos</a><a href="#experiencia">Enfoque</a><a href="#contacto">Contacto</a>
+        <a href="#proyectos">Proyectos</a><a href="#galeria">Galería</a><a href="./laboratorio/#demo">Demo</a><a href="#experiencia">Enfoque</a><a href="#contacto">Contacto</a>
         <a class="nav-github" href="https://github.com/luisrc722">GitHub</a>
       </nav>
     </div>
   </header>
   <main id="contenido" tabindex="-1">
-    <section id="inicio" class="hero container" aria-labelledby="hero-title">
+    <section id="inicio" class="hero container home-hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">Luis Roldán Camacho · Portafolio</p>
-        <h1 id="hero-title"><span class="visually-hidden">Luis Roldán Camacho: </span>Del problema<br>al código.<br><span>Y a la prueba.</span></h1>
-        <p class="hero-description">Desarrollo herramientas, automatizo tareas y documento soluciones para apoyo de TI. Trabajo con Rust, Java, Python y tecnologías web, conectando cada proyecto con el problema que resuelve y sus pruebas.</p>
-        <div class="actions"><a class="button primary" href="#proyectos">Explorar proyectos</a><a class="button secondary" href="https://github.com/luisrc722/sinter-proyect/blob/main/docs/STATUS.md#validaci%C3%B3n-de-la-exportaci%C3%B3n">Validación de Sinter</a></div>
-        <ul class="hero-topics" aria-label="Áreas de los proyectos"><li>Desarrollo de software</li><li>Automatización</li><li>Apoyo de TI</li></ul>
+        <p class="eyebrow">Luis Roldán Camacho</p>
+        <h1 id="hero-title">Desarrollo, automatización <span>y apoyo de TI.</span></h1>
+        <p class="hero-description">Construyo herramientas en Rust, Java, Python y web. Puedes explorar el código, consultar los resultados y probar una herramienta aquí mismo.</p>
+        <div class="actions"><a class="button primary" href="#proyectos">Explorar proyectos</a><a class="button secondary" href="./laboratorio/#demo">Probar la demo</a></div>
       </div>
-      <aside class="hero-note" aria-labelledby="note-title">
-        <div class="note-top"><span class="mono">EN EL TALLER</span><span class="note-symbol" aria-hidden="true">{ }</span></div>
-        <h2 id="note-title">Sinter</h2>
-        <p class="note-subtitle">Runtime experimental para Minecraft</p>
-        <div class="runtime-map" aria-label="Tecnologías de Sinter: Java, FFM y Rust"><span>Java</span><span class="map-bridge">FFM</span><span>Rust</span></div>
-        <div class="note-bottom"><span>Fuentes públicas</span><a href="#sinter">Explorar el proyecto</a></div>
-      </aside>
+      <div class="hero-samples" aria-label="Muestras destacadas">
+        <article class="sample sample-sinter">
+          <h2>Sinter</h2>
+          <p>137 pruebas Rust y 15 comprobaciones Java en la versión del <time datetime="2026-12-02">2 de diciembre</time>.</p>
+          <a href="https://github.com/luisrc722/sinter-proyect/blob/main/docs/STATUS.md#validaci%C3%B3n-de-la-exportaci%C3%B3n">Consultar la validación de Sinter</a>
+        </article>
+        <article class="sample sample-spartan">
+          <a class="sample-image" href="./assets/spartan-hud.png"><img src="./assets/spartan-hud.png" width="1024" height="768" alt="Ampliar la captura de configuración del HUD de Spartan Suite"></a>
+          <div>
+            <h2>Spartan Suite</h2>
+            <p>Captura de la interfaz nativa en Minecraft.</p>
+            <a href="./casos/spartan.html">Ver el caso de interfaz</a>
+          </div>
+        </article>
+        <article class="sample sample-contact">
+          <h2>Comparador de contactos</h2>
+          <p>Prueba dos listas ficticias y revisa las coincidencias.</p>
+          <a href="./laboratorio/#demo">Abrir el comparador</a>
+        </article>
+      </div>
     </section>
     <section id="proyectos" class="section container" aria-labelledby="projects-title">
-      <div class="section-heading"><div><p class="eyebrow">Código y contexto</p><h2 id="projects-title">Proyectos seleccionados</h2></div><p>Cada proyecto tiene un propósito distinto. <br>El código y la documentación cuentan el detalle.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">Código y contexto</p><h2 id="projects-title">Proyectos seleccionados</h2></div><a class="text-link" href="./laboratorio/#proyectos">Filtrar por área o tecnología</a></div>
       <article id="sinter" class="featured-project" aria-labelledby="sinter-title">
         <div class="project-main">
           <div class="project-meta"><span class="tag accent">Proyecto destacado</span><span>Rust / Java</span></div>
@@ -128,7 +140,7 @@
           <div class="project-glyph" aria-hidden="true">{ CONTACTOS }</div>
           <h3 id="contacts-title">Sincronizador de contactos</h3>
           <p>Importar listas, normalizar teléfonos, revisar colisiones y exportar archivos. Un núcleo reutilizable con configuración neutral, sin datos reales en el sitio.</p>
-          <a class="text-link" href="./casos/contactos.html">Ver el caso y un ejemplo</a>
+          <div class="actions"><a class="text-link" href="./casos/contactos.html">Ver el caso de contactos</a><a class="text-link" href="./laboratorio/#demo">Probar el comparador</a></div>
         </article>
       </div>
       <details class="more-projects"><summary>Otras herramientas y este sitio</summary><div class="project-grid">
@@ -149,12 +161,6 @@
           <a class="text-link" href="https://github.com/luisrc722/luisrc722.github.io">Ver cómo está construido</a>
         </article>
       </div></details>
-      <section id="github-panel" class="api-panel" aria-labelledby="github-title">
-        <div class="api-heading"><div><p class="eyebrow">Tres repositorios seleccionados</p><h3 id="github-title">El código en cifras</h3><p class="api-status" role="status">Mostrando una consulta guardada. Al visitar este panel se intentará actualizar desde GitHub.</p></div><button class="button api-refresh" type="button" hidden>Actualizar datos</button></div>
-        <div class="repo-data-grid"><article class="repo-data-card" data-repo="luisrc722/sinter-proyect" aria-labelledby="repo-data-0"><h4 id="repo-data-0"><a href="https://github.com/luisrc722/sinter-proyect">Sinter</a></h4><dl class="repo-stats"><div><dt>Estrellas</dt><dd data-stars>0</dd></div><div><dt>Forks</dt><dd data-forks>0</dd></div></dl><p class="repo-pushed">Último push: <time data-pushed datetime="2026-12-02T23:56:32Z">02/12/2026</time></p><div class="language-bar" aria-hidden="true"><span class="language-color-0" style="width:56.5909%"></span><span class="language-color-1" style="width:39.9797%"></span><span class="language-color-2" style="width:2.3634%"></span><span class="language-color-3" style="width:1.0659%"></span></div><ul class="language-legend"><li><span class="language-swatch language-color-0" aria-hidden="true"></span>Java 56.6 %</li><li><span class="language-swatch language-color-1" aria-hidden="true"></span>Rust 40.0 %</li><li><span class="language-swatch language-color-2" aria-hidden="true"></span>C 2.4 %</li><li><span class="language-swatch language-color-3" aria-hidden="true"></span>Shell 1.1 %</li></ul><time class="repo-fetched" data-fetched datetime="2026-12-07T04:38:14.816426+00:00">Consulta: 06/12/2026 22:38 (CDMX)</time></article><article class="repo-data-card" data-repo="luisrc722/motor_examen" aria-labelledby="repo-data-1"><h4 id="repo-data-1"><a href="https://github.com/luisrc722/motor_examen">Motor de exámenes</a></h4><dl class="repo-stats"><div><dt>Estrellas</dt><dd data-stars>0</dd></div><div><dt>Forks</dt><dd data-forks>0</dd></div></dl><p class="repo-pushed">Último push: <time data-pushed datetime="2025-10-21T02:10:51Z">20/10/2025</time></p><div class="language-bar" aria-hidden="true"><span class="language-color-0" style="width:94.6370%"></span><span class="language-color-1" style="width:3.5753%"></span><span class="language-color-2" style="width:1.7877%"></span></div><ul class="language-legend"><li><span class="language-swatch language-color-0" aria-hidden="true"></span>Python 94.6 %</li><li><span class="language-swatch language-color-1" aria-hidden="true"></span>Makefile 3.6 %</li><li><span class="language-swatch language-color-2" aria-hidden="true"></span>Shell 1.8 %</li></ul><time class="repo-fetched" data-fetched datetime="2026-12-07T04:38:14.851080+00:00">Consulta: 06/12/2026 22:38 (CDMX)</time></article><article class="repo-data-card" data-repo="luisrc722/luisrc722.github.io" aria-labelledby="repo-data-2"><h4 id="repo-data-2"><a href="https://github.com/luisrc722/luisrc722.github.io">Este portafolio</a></h4><dl class="repo-stats"><div><dt>Estrellas</dt><dd data-stars>0</dd></div><div><dt>Forks</dt><dd data-forks>0</dd></div></dl><p class="repo-pushed">Último push: <time data-pushed datetime="2025-10-28T15:10:36Z">28/10/2025</time></p><div class="language-bar" aria-hidden="true"></div><ul class="language-legend"><li>GitHub no devuelve un desglose de lenguajes para este repositorio.</li></ul><time class="repo-fetched" data-fetched datetime="2026-12-07T04:38:14.905006+00:00">Consulta: 06/12/2026 22:38 (CDMX)</time></article></div>
-        <p class="api-explanation">Fuente: API pública de GitHub. Los porcentajes representan bytes de código por lenguaje, no nivel de dominio. El último push corresponde al repositorio. Las pruebas de Sinter están documentadas por separado.</p>
-        <noscript><p class="api-explanation">JavaScript está desactivado: se muestra la consulta guardada con su fecha.</p></noscript>
-      </section>
     </section>
     <section id="galeria" class="section container" aria-labelledby="gallery-title">
       <div class="section-heading"><div><p class="eyebrow">Muestras y experimentos</p><h2 id="gallery-title">Ver el trabajo</h2></div><p>Interfaces reales y resultados de placa, con su fecha y alcance.</p></div>
@@ -162,6 +168,12 @@
         <article class="project-card gallery-card"><img src="./assets/spartan-hud.png" width="1024" height="768" loading="lazy" decoding="async" alt="Configuración nativa del HUD de Spartan Suite."><div class="project-meta"><span class="tag">Capturas reales</span><span>Java / Fabric</span></div><h3>Spartan Suite</h3><p>Interfaces nativas, ajustes del HUD y taller con vista del traje, registrados en un entorno de prueba.</p><a class="text-link" href="./casos/spartan.html">Explorar las capturas</a></article>
         <article class="project-card gallery-card"><div class="hardware-preview" aria-hidden="true"><span>UNO R3 · UART</span><strong>32 / 32</strong><span>bytes recibidos · ráfaga por interrupción</span></div><div class="project-meta"><span class="tag">Resultado en placa</span><span>C/C++ / Rust</span></div><h3>Arduino y comunicación serie</h3><p>Eco de bytes y comparación entre sondeo e interrupciones. Resultados físicos registrados, con límites de interpretación.</p><a class="text-link" href="./casos/arduino.html">Explorar los resultados</a></article>
       </div>
+    </section>
+    <section id="github-panel" class="container api-panel" aria-labelledby="github-title">
+        <div class="api-heading"><div><p class="eyebrow">Tres repositorios seleccionados</p><h2 id="github-title">El código en cifras</h2><p class="api-status" role="status">Mostrando una consulta guardada. Al visitar este panel se intentará actualizar desde GitHub.</p></div><button class="button api-refresh" type="button" hidden>Actualizar datos</button></div>
+        <div class="repo-data-grid"><article class="repo-data-card" data-repo="luisrc722/sinter-proyect" aria-labelledby="repo-data-0"><h4 id="repo-data-0"><a href="https://github.com/luisrc722/sinter-proyect">Sinter</a></h4><dl class="repo-stats"><div><dt>Estrellas</dt><dd data-stars>0</dd></div><div><dt>Forks</dt><dd data-forks>0</dd></div></dl><p class="repo-pushed">Último push: <time data-pushed datetime="2026-12-02T23:56:32Z">02/12/2026</time></p><div class="language-bar" aria-hidden="true"><span class="language-color-0" style="width:56.5909%"></span><span class="language-color-1" style="width:39.9797%"></span><span class="language-color-2" style="width:2.3634%"></span><span class="language-color-3" style="width:1.0659%"></span></div><ul class="language-legend"><li><span class="language-swatch language-color-0" aria-hidden="true"></span>Java 56.6 %</li><li><span class="language-swatch language-color-1" aria-hidden="true"></span>Rust 40.0 %</li><li><span class="language-swatch language-color-2" aria-hidden="true"></span>C 2.4 %</li><li><span class="language-swatch language-color-3" aria-hidden="true"></span>Shell 1.1 %</li></ul><time class="repo-fetched" data-fetched datetime="2026-12-07T04:38:14.816426+00:00">Consulta: 06/12/2026 22:38 (CDMX)</time></article><article class="repo-data-card" data-repo="luisrc722/motor_examen" aria-labelledby="repo-data-1"><h4 id="repo-data-1"><a href="https://github.com/luisrc722/motor_examen">Motor de exámenes</a></h4><dl class="repo-stats"><div><dt>Estrellas</dt><dd data-stars>0</dd></div><div><dt>Forks</dt><dd data-forks>0</dd></div></dl><p class="repo-pushed">Último push: <time data-pushed datetime="2025-10-21T02:10:51Z">20/10/2025</time></p><div class="language-bar" aria-hidden="true"><span class="language-color-0" style="width:94.6370%"></span><span class="language-color-1" style="width:3.5753%"></span><span class="language-color-2" style="width:1.7877%"></span></div><ul class="language-legend"><li><span class="language-swatch language-color-0" aria-hidden="true"></span>Python 94.6 %</li><li><span class="language-swatch language-color-1" aria-hidden="true"></span>Makefile 3.6 %</li><li><span class="language-swatch language-color-2" aria-hidden="true"></span>Shell 1.8 %</li></ul><time class="repo-fetched" data-fetched datetime="2026-12-07T04:38:14.851080+00:00">Consulta: 06/12/2026 22:38 (CDMX)</time></article><article class="repo-data-card" data-repo="luisrc722/luisrc722.github.io" aria-labelledby="repo-data-2"><h4 id="repo-data-2"><a href="https://github.com/luisrc722/luisrc722.github.io">Este portafolio</a></h4><dl class="repo-stats"><div><dt>Estrellas</dt><dd data-stars>0</dd></div><div><dt>Forks</dt><dd data-forks>0</dd></div></dl><p class="repo-pushed">Último push: <time data-pushed datetime="2025-10-28T15:10:36Z">28/10/2025</time></p><div class="language-bar" aria-hidden="true"></div><ul class="language-legend"><li>GitHub no devuelve un desglose de lenguajes para este repositorio.</li></ul><time class="repo-fetched" data-fetched datetime="2026-12-07T04:38:14.905006+00:00">Consulta: 06/12/2026 22:38 (CDMX)</time></article></div>
+        <p class="api-explanation">Fuente: API pública de GitHub. Los porcentajes representan bytes de código por lenguaje, no nivel de dominio. El último push corresponde al repositorio. Las pruebas de Sinter están documentadas por separado.</p>
+        <noscript><p class="api-explanation">JavaScript está desactivado: se muestra la consulta guardada con su fecha.</p></noscript>
     </section>
     <section id="experiencia" class="section approach-section" aria-labelledby="approach-title">
       <div class="container approach-layout">

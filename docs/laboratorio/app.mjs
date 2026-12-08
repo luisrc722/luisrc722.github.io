@@ -89,23 +89,27 @@ async function setupDemo() {
     const compare = () => {
       try {
         const result = compareContacts(master.value, incoming.value);
-        const body = document.querySelector("#result-rows");
-        body.replaceChildren();
+        const list = document.querySelector("#result-rows");
+        list.replaceChildren();
         for (const row of result.rows) {
-          const tr = document.createElement("tr");
-          const name = document.createElement("td");
+          const item = document.createElement("li");
+          const name = document.createElement("strong");
           name.textContent = row.name || `Línea ${row.line} sin nombre`;
-          const phone = document.createElement("td");
+          const phone = document.createElement("span");
+          phone.className = "result-phone";
           phone.textContent = row.valid ? row.uid : "Formato por revisar";
-          const decision = document.createElement("td");
-          const label = document.createElement("span");
+          const person = document.createElement("div");
+          person.append(name, phone);
+
+          const decision = document.createElement("div");
+          const label = document.createElement("strong");
           label.className = `decision ${row.status}`;
           label.textContent = labels[row.status];
-          const detail = document.createElement("small");
+          const detail = document.createElement("p");
           detail.textContent = row.detail;
           decision.append(label, detail);
-          tr.append(name, phone, decision);
-          body.append(tr);
+          item.append(person, decision);
+          list.append(item);
         }
         for (const type of Object.keys(labels)) document.querySelector(`#count-${type}`).textContent = String(result.summary[type]);
         results.hidden = false;
