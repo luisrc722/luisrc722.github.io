@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "project": "Spartan Suite",
+  "catalog_url": "https://luisrc722.github.io/casos/spartan.html#catalogo",
+  "issuer_repository": "luisrc722/luisrc722.github.io",
+  "recorded_on": "2026-12-07",
+  "description": "Declaración retrospectiva que vincula los archivos publicados con los registros de desarrollo de Spartan Suite.",
+  "images": [
+    {
+      "path": "assets/spartan/emblema.webp",
+      "title": "Emblema de Spartan Suite",
+      "kind": "generated_art",
+      "sha256": "1d916c2fbf4932c95cd30b5444135661aee25d2d32fe56b013033675aa28c243",
+      "width": 760,
+      "height": 760,
+      "generator": "OpenAI ImageGen",
+      "source": {
+        "file": "spartan-suite-icon-master.png",
+        "sha256": "09c63d712e820aa052c397f7796323992cb94d42dc2ee297b4c9eb432ee8332a",
+        "record": "Registro de generación del emblema (7 de noviembre de 2026)"
+      }
+    },
+    {
+      "path": "assets/spartan/casco.webp",
+      "title": "Casco",
+      "kind": "generated_art",
+      "sha256": "1de288f80d80d5e234693d038910ac6d3ae17c416af53a13d519b456371bb06b",
+      "width": 760,
+      "height": 760,
+      "generator": "OpenAI ImageGen",
+      "source": {
+        "file": "mark_vi_helmet.png",
+        "sha256": "1d919fabb44e985681155886ed129b401ac411648d5304b0a986ae921429cea8",
+        "record": "Registro de generación y exportación de iconos de inventario"
+      }
+    },
+    {
+      "path": "assets/spartan/pechera.webp",
+      "title": "Pechera",
+      "kind": "generated_art",
+      "sha256": "10089489c067a1ddc63fcbc11fad9f0fdcb4e1c41144c49a03e0ac3700f28b9a",
+      "width": 760,
+      "height": 760,
+      "generator": "OpenAI ImageGen",
+      "source": {
+        "file": "mark_vi_chestplate.png",
+        "sha256": "f1c28113c9eeac13c66aed0f2635234508e6602ec68b03ea3d2720631b64aaeb",
+        "record": "Registro de generación y exportación de iconos de inventario"
+      }
+    },
+    {
+      "path": "assets/spartan/grebas.webp",
+      "title": "Grebas",
+      "kind": "generated_art",
+      "sha256": "2057991aff3878c4d5b72f28875e4824c1ee78c46d2422bd14a80c628c896695",
+      "width": 760,
+      "height": 760,
+      "generator": "OpenAI ImageGen",
+      "source": {
+        "file": "mark_vi_leggings.png",
+        "sha256": "47d1a93ca68d538ece0313de5a6b47ba497c8a2d05e8dda7a8d14ebfd3b0b463",
+        "record": "Registro de generación y exportación de iconos de inventario"
+      }
+    },
+    {
+      "path": "assets/spartan/botas.webp",
+      "title": "Botas",
+      "kind": "generated_art",
+      "sha256": "846c4abbec0b164d3983d3ec9ab54a056d2d9b52573b70fe985d8ee7182831c0",
+      "width": 760,
+      "height": 760,
+      "generator": "OpenAI ImageGen",
+      "source": {
+        "file": "mark_vi_boots.png",
+        "sha256": "0318ef3e6ffd6f91e0450cfd452e4eafda3249b6135e510a733adecc56e7b8fb",
+        "record": "Registro de generación y exportación de iconos de inventario"
+      }
+    },
+    {
+      "path": "assets/spartan/maqueta-equipo.webp",
+      "title": "Editor de equipo",
+      "kind": "design_prototype",
+      "sha256": "deda013c7568362806d988f8b776d0678698297840c104434a3078ba18dc3f4c",
+      "width": 1200,
+      "height": 844,
+      "source": {
+        "file": "preview.png",
+        "sha256": "853bc75a47f1e0b71402f68888c989aceabcfac1a30dc4759ce5c7f318a27314",
+        "record": "Registro de validación de la maqueta en navegador"
+      }
+    },
+    {
+      "path": "assets/spartan/maqueta-taller.webp",
+      "title": "Flujo del taller",
+      "kind": "design_prototype",
+      "sha256": "ddd254663a45606cbd737c105e525bc82d9dc250a910fdac3d7590b054e9bf4e",
+      "width": 1085,
+      "height": 1059,
+      "source": {
+        "file": "preview.png",
+        "sha256": "2a533eb5a497b298b88b3419b73fabc4372814030396ca1b56bd307405e10fa0",
+        "record": "Registro de validación de la maqueta en navegador"
+      }
+    },
+    {
+      "path": "assets/spartan-hud.png",
+      "title": "Ajustes del HUD",
+      "kind": "game_capture",
+      "sha256": "fb72537e3733a4e64a782f25450f19bc5cf1a82de126384954dc62010d5589ba",
+      "width": 1024,
+      "height": 768,
+      "recorded_on": "2026-11-16",
+      "source": {
+        "file": "tactical-hud.png",
+        "sha256": "fb72537e3733a4e64a782f25450f19bc5cf1a82de126384954dc62010d5589ba",
+        "record": "Revisión nativa en Minecraft con entorno de prueba aislado"
+      }
+    },
+    {
+      "path": "assets/spartan-workshop.png",
+      "title": "Taller con vista del traje",
+      "kind": "game_capture",
+      "sha256": "1bf3690eb87fec2367861f3b57f0aacbe58fc6d60fa514817606322544157d94",
+      "width": 1024,
+      "height": 768,
+      "recorded_on": "2026-11-16",
+      "source": {
+        "file": "tactical-workshop_preview.png",
+        "sha256": "1bf3690eb87fec2367861f3b57f0aacbe58fc6d60fa514817606322544157d94",
+        "record": "Revisión nativa en Minecraft con entorno de prueba aislado"
+      }
+    }
+  ]
+}

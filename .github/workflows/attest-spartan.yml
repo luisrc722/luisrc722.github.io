@@ -1,0 +1,36 @@
+name: Spartan Suite image provenance
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/attest-spartan.yml
+      - scripts/check-spartan-provenance.py
+      - docs/assets/spartan/**
+      - docs/assets/spartan-hud.png
+      - docs/assets/spartan-workshop.png
+
+permissions:
+  contents: read
+
+jobs:
+  attest:
+    if: github.repository == 'luisrc722/luisrc722.github.io'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check manifest and image hashes
+        run: python3 scripts/check-spartan-provenance.py > "$RUNNER_TEMP/spartan-checksums.txt"
+      - name: Sign the manifest and the catalog images
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-checksums: ${{ runner.temp }}/spartan-checksums.txt
+          predicate-type: https://luisrc722.github.io/assets/spartan/procedencia.json#v1
+          predicate-path: docs/assets/spartan/procedencia.json
+          create-storage-record: false
