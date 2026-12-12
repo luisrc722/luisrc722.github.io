@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Horizon: del registro al control en CI · Luis Roldán Camacho</title>
+  <meta name="description" content="Evolución de mis contribuciones a Horizon: registros de revisión integrados, una corrección nacida del feedback y validación automática aprobada para CI.">
+  <meta name="author" content="Luis Roldán Camacho">
+  <meta name="theme-color" content="#09131b">
+  <link rel="canonical" href="https://luisrc722.github.io/casos/horizon.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=galeria-1">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Horizon: del registro al control en CI · Luis Roldán Camacho">
+  <meta property="og:description" content="Evolución de mis contribuciones a Horizon: registros de revisión integrados, una corrección nacida del feedback y validación automática aprobada para CI.">
+  <meta property="og:url" content="https://luisrc722.github.io/casos/horizon.html">
+  <meta property="og:image" content="https://luisrc722.github.io/assets/social-card.png">
+  <meta property="og:image:alt" content="Luis Roldán Camacho: software, herramientas y experimentación">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Horizon: del registro al control en CI">
+  <meta name="twitter:description" content="Evolución de mis contribuciones a Horizon: registros de revisión integrados, una corrección nacida del feedback y validación automática aprobada para CI.">
+  <meta name="twitter:image" content="https://luisrc722.github.io/assets/social-card.png">
+  <script src="../script.js?v=api-seo-1" defer></script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Horizon: del registro al control en CI",
+  "description": "Evolución de mis contribuciones a Horizon: registros de revisión integrados, una corrección nacida del feedback y validación automática aprobada para CI.",
+  "url": "https://luisrc722.github.io/casos/horizon.html",
+  "inLanguage": "es-MX",
+  "author": {
+    "@type": "Person",
+    "name": "Luis Roldán Camacho",
+    "url": "https://luisrc722.github.io/"
+  }
+}</script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Luis Roldán Camacho, inicio"><span class="brand-mark" aria-hidden="true">lr.</span><span>luisrc722</span></a>
+      <div class="header-controls"><button class="theme-toggle" type="button" hidden><span aria-hidden="true">◐</span><span class="theme-label">Cambiar modo</span></button><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menú</button></div>
+      <nav id="site-nav" aria-label="Navegación principal"><a href="../index.html#proyectos">Proyectos</a><a href="../index.html#experiencia">Enfoque</a><a href="../index.html#contacto">Contacto</a></nav>
+    </div>
+  </header>
+  <main id="contenido" class="container case-main" tabindex="-1">
+    <a class="text-link case-back" href="../index.html#proyectos">Volver a los proyectos</a>
+    <header class="case-hero">
+      <p class="eyebrow">Historia de una contribución · noviembre–diciembre de 2026</p>
+      <h1>Horizon: del registro al control en CI</h1>
+      <p class="case-intro">La primera contribución dio una forma verificable de registrar qué código se había revisado. La continuación conecta esos registros con el flujo de trabajo: comprobarlos antes de aceptar un cambio.</p>
+      <dl class="case-facts"><div><dt>Mi papel</dt><dd>Propuesta, implementación y pruebas con asistencia de IA</dd></div><div><dt>Tecnologías</dt><dd>Python · JSON · Git · GitHub Actions</dd></div><div><dt>Estado al <time datetime="2026-12-12">12 de diciembre</time></dt><dd>PR #15828 integrado; #21819 aprobado, con merge pendiente</dd></div></dl>
+      <div class="actions"><a class="button primary" href="https://github.com/horizon-rust/horizon/pull/21819">Ver la continuación aprobada</a><a class="button secondary" href="https://github.com/horizon-rust/horizon/pull/15828">Ver el PR original integrado</a></div>
+    </header>
+    <div class="case-body">
+      <section aria-labelledby="problema">
+        <h2 id="problema">Qué problema estaba resolviendo</h2>
+        <p>Un checksum identifica un archivo, pero no explica qué leyó quien lo revisó ni qué dejó pendiente. Una afirmación como «revisado» pierde utilidad si no está ligada a una versión concreta del código.</p>
+        <p>Propuse registrar el commit completo, los hashes SHA-256 y modos de los archivos, las líneas y preguntas examinadas, el método de revisión y los puntos pendientes. El verificador compara esos datos con objetos Git sin ejecutar el código revisado.</p>
+        <div class="case-flow" aria-label="Evolución de la contribución"><span>Definir el alcance</span><span>Reproducir el hallazgo</span><span>Integrar el verificador</span><span>Proponer el control en CI</span></div>
+      </section>
+      <section aria-labelledby="historia">
+        <h2 id="historia">Cómo fue progresando</h2>
+        <ol>
+          <li><h3><time datetime="2026-11-12">12 de noviembre</time> · Una revisión deja evidencia</h3><p>El PR #15828 añade el formato, el verificador, documentación, pruebas y un ejemplo acotado al script de firma de releases. El registro distingue lo inspeccionado de lo pendiente; no presenta una auditoría completa del script.</p><a href="https://github.com/horizon-rust/horizon/pull/15828">Propuesta y alcance original</a></li>
+          <li><h3><time datetime="2026-11-12">12 de noviembre</time> · El feedback encuentra un caso que faltaba</h3><p>La revisión de <code>angel2rider</code> reprodujo dos entradas que el checker aceptaba: un commit abreviado de 40 caracteres en un repositorio SHA-256 y una rama hexadecimal de 64 caracteres en uno SHA-1. Que Git pudiera resolver el texto no demostraba que fuera un identificador completo e inmutable.</p><p>Reproduje ambos casos en repositorios pequeños, cambié la validación para exigir igualdad con el identificador canónico y añadí una regresión. El cambio salió de un fallo observado en el comando real, además de la revisión del texto.</p><a href="https://github.com/horizon-rust/horizon/pull/15828#pullrequestreview-5885094179">Hallazgo reproducido por la revisión</a> · <a href="https://github.com/horizon-rust/horizon/commit/433c637db30c34617bed44a26d4e57cc563819f2">Corrección y regresión</a></li>
+          <li><h3><time datetime="2026-11-15">15 de noviembre</time> · La base queda integrada</h3><p>El PR #15828 se integra en <code>main</code>: cinco archivos incorporan un registro de ejemplo, documentación, pruebas y una herramienta reutilizable. La verificación puede detectar que el archivo o su modo cambiaron antes de trasladar conclusiones de una versión a otra.</p><a href="https://github.com/horizon-rust/horizon/commit/49c37c8967b5d6d9787391f95148ede293928533">Commit integrado en Horizon</a></li>
+          <li><h3><time datetime="2026-12-11">11 de diciembre</time> · Aparece una brecha en el flujo</h3><p>Al revisar cómo se utilizaba la herramienta, detecté que <code>pr_ready</code> y CI no la invocaban sobre los JSON aportados por una contribución. Sus pruebas comprobaban fixtures sintéticos, pero un registro nuevo con un hash incorrecto podía quedar fuera de esa comprobación.</p><p>El issue #21814 acota el siguiente paso: validar registros nuevos o modificados, conservar el significado de los históricos y comparar contra una base y un candidato explícitos.</p><a href="https://github.com/horizon-rust/horizon/issues/21814">Brecha y criterios de aceptación</a></li>
+          <li><h3><time datetime="2026-12-11">11 de diciembre</time> · El control entra en el candidato de CI</h3><p>El PR #21819 conecta el checker con <code>pr_ready</code> y el job <code>verify-tree</code>, que alimenta el check <code>verify</code>. En pruebas locales del cambio, un registro válido pasa; un digest incorrecto o un registro renombrado cuya fuente ya no coincide hacen fallar el checker y el agregador.</p><p>La auditoría dinámica también encontró un falso positivo: documentación sin commit dentro de la carpeta de registros era rechazada aunque no fuera JSON. Lo corregí y añadí la regresión antes de presentar el candidato final.</p><a href="https://github.com/horizon-rust/horizon/pull/21819">Implementación, ensayos y corrección</a></li>
+          <li><h3><time datetime="2026-12-11">11 de diciembre</time> · Aprobación con el alcance a la vista</h3><p><code>rdbtCVS</code>, miembro del proyecto, registra <code>APPROVED</code> sobre <code>1481b127</code>, sin hallazgos ni cambios solicitados. El CI de ese mismo commit termina correctamente, incluido <code>verify</code>. Al consultar el <time datetime="2026-12-12">12 de diciembre</time>, el PR sigue abierto: la ampliación aún no está integrada en <code>main</code>.</p><a href="https://github.com/horizon-rust/horizon/pull/21819#pullrequestreview-6309937762">Revisión aprobatoria</a> · <a href="https://github.com/horizon-rust/horizon/actions/runs/48859314170">CI del candidato</a></li>
+        </ol>
+        <p class="case-caption">Fechas expresadas en Ciudad de México. Los enlaces conservan las propuestas, revisiones y resultados originales.</p>
+      </section>
+      <section aria-labelledby="impacto">
+        <h2 id="impacto">Qué cambió en la forma de trabajar</h2>
+        <div class="case-columns"><article><h3>De una afirmación a un alcance comprobable</h3><p>La contribución integrada permite indicar exactamente qué versión y archivos sostienen una revisión, sin extenderla a operaciones no inspeccionadas. Cuando cambian los bytes, las conclusiones anteriores conservan su contexto histórico.</p></article><article><h3>Del comentario a la regresión</h3><p>El hallazgo de identidad del commit se convirtió en un contraejemplo reproducible y una prueba permanente. En la continuación, una comprobación dinámica descubrió un falso rechazo que la revisión separada no había señalado.</p></article><article><h3>De ejecutar un comando a integrarlo en el flujo</h3><p>La ampliación aprobada comprueba los registros que una contribución entrega dentro de los controles local y CI existentes. Cuando se integre, esa validación dejará de depender de acordarse de invocar el checker a mano.</p></article><article><h3>De una idea amplia a un incremento revisable</h3><p>Separé validar registros de exigir una revisión para todo cambio. Esto dejó una propuesta concreta que los mantenedores pudieron evaluar, con casos de fallo, límites y evidencia del candidato.</p></article></div>
+      </section>
+      <section aria-labelledby="evidencia">
+        <h2 id="evidencia">Resultados que sí puedo mostrar</h2>
+        <dl class="case-results"><div><dt>Integración</dt><dd>PR #15828 integrado el 15 de noviembre: formato, checker, documentación y pruebas.</dd></div><div><dt>Continuación</dt><dd>PR #21819: seis archivos, revisión aprobatoria y CI exitoso; merge pendiente al 12 de diciembre.</dd></div><div><dt>Pruebas enfocadas</dt><dd>137 pruebas reportadas para el candidato final: sin fallos, una omitida por plataforma.</dd></div><div><dt>Casos negativos</dt><dd>Digest incorrecto y registro renombrado con fuente distinta rechazados en ensayos locales del checker y del agregador de CI.</dd></div></dl>
+        <p>El impacto demostrado es una herramienta integrada y una continuación aprobada para cerrar una brecha concreta del flujo. El árbol público consultado conserva el registro de ejemplo original; eso no permite cuantificar adopción por otros colaboradores, tiempo ahorrado o incidencias evitadas.</p>
+        <p>Las cifras y los ensayos proceden de la evidencia publicada en los PR y del <a href="https://github.com/horizon-rust/horizon/actions/runs/48859314170">CI del candidato</a>; no son pruebas ejecutadas por este sitio. Los ensayos locales no equivalen a haber demostrado un rechazo real de merge en el servidor.</p>
+      </section>
+      <section aria-labelledby="limites">
+        <h2 id="limites">Qué sigue pendiente</h2>
+        <p>Fusionar el PR #21819 y acordar con los mantenedores qué cambios deben aportar un registro, cómo autenticar la ejecución de una revisión y cómo proteger esa política. Validar un JSON no prueba que alguien haya ejecutado otra herramienta ni que un humano haya revisado el código.</p>
+        <p>El trabajo está atribuido a mi cuenta con asistencia de OpenAI Codex. Las revisiones citadas también declaran asistencia de agentes; no se presentan como auditorías humanas independientes. Los hashes identifican bytes y los controles validan registros, no certifican la seguridad de todo Horizon.</p>
+      </section>
+    </div>
+    <aside class="case-contact" aria-labelledby="conversar"><h2 id="conversar">Hablemos del problema que quieres resolver.</h2><div class="actions"><a class="button primary" href="mailto:luisrc722@gmail.com">Escribirme</a><a class="button secondary" href="tel:+525511350029">Llamarme</a></div></aside>
+  </main>
+  <footer class="container site-footer"><p>© <span id="year">2026</span> Luis Roldán Camacho</p><a href="../index.html">Portafolio</a><a href="https://github.com/luisrc722">GitHub</a></footer>
+</body>
+</html>

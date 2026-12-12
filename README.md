@@ -5,7 +5,7 @@ Sitio personal en [luisrc722.github.io](https://luisrc722.github.io/), preparado
 ## Contenido
 
 - Sinter: fuentes y validación pública de un runtime experimental Rust/Java. Las 137 pruebas Rust y 15 comprobaciones Java se atribuyen al snapshot preparado el 2 de diciembre de 2026. No constituyen medición de rendimiento en Minecraft.
-- Horizon: contribución integrada en el PR #15828 el 15 de noviembre de 2026, conservada en [GitLab, commit 49c37c8](https://gitlab.com/horizon-rust/horizon/-/commit/49c37c8967b5d6d9787391f95148ede293928533). Formato JSON, verificador Python, documentación y pruebas para registrar revisiones de alcance acotado con commits completos y SHA-256. Atribución y colaboración de Codex visibles; no certifica la seguridad del proyecto.
+- Horizon: [historia e impacto de las contribuciones](https://luisrc722.github.io/casos/horizon.html). PR #15828 integrado el 15 de noviembre de 2026: registros acotados y verificador. El caso conserva el hallazgo de identidad de commit, su regresión y la brecha posterior de integración. [PR #21819](https://github.com/horizon-rust/horizon/pull/21819) aprobado el 11 de diciembre y CI exitoso sobre `1481b127`, todavía sin merge según consulta del 12 de diciembre. Su alcance es validar registros aportados, no certificar revisiones o seguridad. Se conserva la atribución y asistencia de agentes.
 - Motor de exámenes: proyecto Python/CLI disponible en `luisrc722/motor_examen` (el antiguo enlace `pythontest` redirige allí).
 - Código del propio portafolio, enfoque de trabajo y contacto por LinkedIn y GitHub.
 
@@ -77,12 +77,13 @@ Los metadatos y el sitemap facilitan interpretación y descubrimiento; no garant
 
 Fuentes: [API de repositorios](https://docs.github.com/en/rest/repos/repos), [límites REST](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api), [guía SEO de Google](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) y [datos de perfil](https://developers.google.com/search/docs/appearance/structured-data/profile-page).
 
-La contribución a Horizon se muestra con evidencia del commit de GitLab, separada del panel de estadísticas de los tres repositorios GitHub. No se atribuyen a esta contribución las estrellas, forks o lenguajes de todo Horizon.
+El caso de Horizon enlaza PR, revisiones, commit integrado e implementación de la continuación en GitHub, separado del panel de estadísticas de los tres repositorios propios. No se atribuyen a esta contribución las estrellas, forks o lenguajes de todo Horizon.
 
 ## Casos y perfil mixto
 
-La portada prioriza desarrollo, automatización y apoyo de TI. Se añaden seis fichas estáticas con título, descripción, canonical, datos estructurados y enlaces en sitemap:
+La portada prioriza desarrollo, automatización y apoyo de TI. Hay siete fichas estáticas con título, descripción, canonical, datos estructurados y enlaces en sitemap:
 
+- `docs/casos/horizon.html`: evolución desde el PR #15828 integrado al #21819 aprobado con merge pendiente; fuentes por hito, efectos en el flujo de trabajo y límites sobre adopción, según fuentes consultadas al 12 de diciembre de 2026.
 - `docs/casos/lmms.html`: PR #10 y #11 integrados, resultados atribuidos a sus descripciones; #2 abierto según consulta del 6 de diciembre de 2026.
 - `docs/casos/audio.html`: Legacy Audio Provisioner, decisiones del flujo y límites de validación física.
 - `docs/casos/contactos.html`: tecnología neutral de contactos, repositorio independiente MIT y ejemplo ficticio. No expone nombres de organizaciones, datos reales ni un repositorio inexistente.
