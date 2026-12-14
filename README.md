@@ -5,7 +5,7 @@ Sitio personal en [luisrc722.github.io](https://luisrc722.github.io/), preparado
 ## Contenido
 
 - Sinter: fuentes y validación pública de un runtime experimental Rust/Java. Las 137 pruebas Rust y 15 comprobaciones Java se atribuyen al snapshot preparado el 2 de diciembre de 2026. No constituyen medición de rendimiento en Minecraft.
-- Horizon: [historia e impacto de las contribuciones](https://luisrc722.github.io/casos/horizon.html). PR #15828 integrado el 15 de noviembre de 2026: registros acotados y verificador. El caso conserva el hallazgo de identidad de commit, su regresión y la brecha posterior de integración. [PR #21819](https://github.com/horizon-rust/horizon/pull/21819) aprobado el 11 de diciembre y CI exitoso sobre `1481b127`, todavía sin merge según consulta del 12 de diciembre. Su alcance es validar registros aportados, no certificar revisiones o seguridad. Se conserva la atribución y asistencia de agentes.
+- Horizon: [historia e impacto de las contribuciones](https://luisrc722.github.io/casos/horizon.html). PR #15828 integrado el 15 de noviembre de 2026: registros acotados y verificador. El caso conserva el hallazgo de identidad de commit, su regresión y la brecha posterior de integración. [PR #21819](https://github.com/horizon-rust/horizon/pull/21819) integrado en `main` el 13 de diciembre mediante `200ebc7e`; [issue #21814](https://github.com/horizon-rust/horizon/issues/21814) cerrado como completado. Añade validación automática de registros en el flujo local y CI, con pruebas de regresión para entradas inválidas y falsos rechazos. Su alcance es validar registros aportados, no certificar revisiones o seguridad. Se conserva la atribución y asistencia de agentes. Estado verificado el 14 de diciembre.
 - Motor de exámenes: proyecto Python/CLI disponible en `luisrc722/motor_examen` (el antiguo enlace `pythontest` redirige allí).
 - Código del propio portafolio, enfoque de trabajo y contacto por LinkedIn y GitHub.
 
@@ -83,7 +83,7 @@ El caso de Horizon enlaza PR, revisiones, commit integrado e implementación de 
 
 La portada prioriza desarrollo, automatización y apoyo de TI. Hay siete fichas estáticas con título, descripción, canonical, datos estructurados y enlaces en sitemap:
 
-- `docs/casos/horizon.html`: evolución desde el PR #15828 integrado al #21819 aprobado con merge pendiente; fuentes por hito, efectos en el flujo de trabajo y límites sobre adopción, según fuentes consultadas al 12 de diciembre de 2026.
+- `docs/casos/horizon.html`: evolución de los PR #15828 y #21819, ambos integrados; fuentes por hito, validación automática en CI, regresiones y límites sobre adopción. Incluye el merge del 13 de diciembre y el cierre del issue #21814, verificados el 14 de diciembre de 2026.
 - `docs/casos/lmms.html`: PR #10 y #11 integrados, resultados atribuidos a sus descripciones; #2 abierto según consulta del 6 de diciembre de 2026.
 - `docs/casos/audio.html`: Legacy Audio Provisioner, decisiones del flujo y límites de validación física.
 - `docs/casos/contactos.html`: tecnología neutral de contactos, repositorio independiente MIT y ejemplo ficticio. No expone nombres de organizaciones, datos reales ni un repositorio inexistente.
